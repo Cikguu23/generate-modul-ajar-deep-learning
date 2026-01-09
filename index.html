@@ -1,0 +1,2171 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Modul Ajar AI - Professional</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html-docx-js/0.5.3/html-docx.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&amp;family=Lora:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Lora', 'Georgia', serif;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+
+    .page-border {
+      position: relative;
+      background: linear-gradient(135deg, #8B4513 0%, #D2691E 25%, #CD853F 50%, #E9967A 75%, #FFA07A 100%);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .page-content {
+      background: #FFF8DC;
+      padding: 48px 40px;
+      min-height: 842px;
+      position: relative;
+    }
+
+    .corner-ornament {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      pointer-events: none;
+    }
+
+    .corner-ornament.top-left {
+      top: 12px;
+      left: 12px;
+    }
+
+    .corner-ornament.top-right {
+      top: 12px;
+      right: 12px;
+      transform: rotate(90deg);
+    }
+
+    .corner-ornament.bottom-left {
+      bottom: 12px;
+      left: 12px;
+      transform: rotate(-90deg);
+    }
+
+    .corner-ornament.bottom-right {
+      bottom: 12px;
+      right: 12px;
+      transform: rotate(180deg);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      
+      .page-border {
+        page-break-after: always;
+        margin-bottom: 0;
+        box-shadow: none;
+      }
+      
+      body {
+        background: white;
+      }
+    }
+
+    .form-input {
+      transition: all 0.2s ease;
+    }
+
+    .form-input:focus {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(139, 69, 19, 0.15);
+    }
+
+    .btn-generate {
+      transition: all 0.3s ease;
+    }
+
+    .btn-generate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(139, 69, 19, 0.25);
+    }
+
+    .btn-generate:active {
+      transform: translateY(0);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #D97706;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="w-full h-full overflow-auto bg-gradient-to-br from-amber-50 to-orange-50">
+   <div class="max-w-4xl mx-auto p-6"><!-- Form Section -->
+    <div id="formSection" class="no-print bg-white rounded-xl shadow-lg p-8 mb-8">
+     <h1 id="appTitle" class="text-4xl font-bold text-center mb-2 text-amber-900" style="font-family: 'Crimson Text', serif;">PERENCANAAN PEMBELAJARAN MENDALAM</h1>
+     <p class="text-center text-amber-700 mb-2">Generator Modul Ajar Berbasis AI - Profesional untuk Guru Profesional</p>
+     <p class="text-center text-sm text-amber-600 mb-8">©Copyright CikguUjunid</p>
+     <form id="moduleForm" class="space-y-6">
+      <h3 class="text-lg font-bold text-amber-900 border-b-2 border-amber-300 pb-2">Data Umum</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">Nama Guru</label> <input type="text" name="guru" required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none">
+       </div>
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">Mata Pelajaran</label> <input type="text" name="mapel" required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none">
+       </div>
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">Kelas/Fase</label> <input type="text" name="kelas" required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none">
+       </div>
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">Tahun Pelajaran</label> <input type="text" name="tahun" required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none">
+       </div>
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">Materi</label> <input type="text" name="materi" required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none">
+       </div>
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">Alokasi Waktu</label> <input type="text" name="waktu" required placeholder="Contoh: 2x35 menit" class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none">
+       </div>
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">Topik Pembelajaran</label> <input type="text" name="topik" required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none">
+       </div>
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">Jumlah Pertemuan</label> <input type="number" name="jumlahPertemuan" required min="1" value="1" class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none">
+       </div>
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">Lagu Nasional</label> <input type="text" name="laguNasional" placeholder="Contoh: Indonesia Raya" class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none">
+       </div>
+      </div>
+      <h3 class="text-lg font-bold text-amber-900 border-b-2 border-amber-300 pb-2 pt-4">Capaian &amp; Tujuan</h3>
+      <div><label class="block text-sm font-semibold mb-2 text-amber-900">Capaian Pembelajaran</label> <textarea name="capaian" required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none" rows="3"></textarea>
+      </div>
+      <div><label class="block text-sm font-semibold mb-2 text-amber-900">Tujuan Pembelajaran (pisahkan dengan enter)</label> <textarea name="tujuan" required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none" rows="4"></textarea>
+      </div>
+      <h3 class="text-lg font-bold text-amber-900 border-b-2 border-amber-300 pb-2 pt-4">Pendekatan &amp; Model Pembelajaran</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">Pendekatan Pembelajaran</label> <select name="pendekatan" required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none"> <option value="">Pilih Pendekatan</option> <option value="Pembelajaran Mendalam (Deep Learning)">Pembelajaran Mendalam (Deep Learning)</option> <option value="Saintifik (Scientific Approach)">Saintifik (Scientific Approach)</option> <option value="TPACK (Technological Pedagogical Content Knowledge)">TPACK (Technological Pedagogical Content Knowledge)</option> <option value="Diferensiasi (Differentiated Learning)">Diferensiasi (Differentiated Learning)</option> <option value="Kontekstual (Contextual Teaching and Learning)">Kontekstual (Contextual Teaching and Learning)</option> <option value="Konstruktivisme (Constructivism)">Konstruktivisme (Constructivism)</option> </select>
+       </div>
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">Model Pembelajaran</label> <select name="model" required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none"> <option value="">Pilih Model</option> <option value="Problem Based Learning (PBL)">Problem Based Learning (PBL)</option> <option value="Project Based Learning (PjBL)">Project Based Learning (PjBL)</option> <option value="Discovery Learning">Discovery Learning</option> <option value="Inquiry Learning">Inquiry Learning</option> <option value="Cooperative Learning">Cooperative Learning</option> <option value="Blended Learning">Blended Learning</option> </select>
+       </div>
+      </div>
+      <div><label class="block text-sm font-semibold mb-2 text-amber-900">Metode Pembelajaran (dapat memilih lebih dari satu)</label> <select name="metode" multiple required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none" style="min-height: 120px;"> <option value="Tanya jawab">Tanya jawab</option> <option value="Diskusi kelompok">Diskusi kelompok</option> <option value="Presentasi">Presentasi</option> <option value="Eksperimen">Eksperimen</option> <option value="Observasi">Observasi</option> <option value="Problem solving">Problem solving</option> <option value="Demonstrasi">Demonstrasi</option> <option value="Role playing">Role playing</option> <option value="Simulasi">Simulasi</option> <option value="Studi kasus">Studi kasus</option> <option value="Ceramah interaktif">Ceramah interaktif</option> <option value="Brainstorming">Brainstorming</option> </select>
+       <p class="text-xs text-amber-600 mt-1">Tekan Ctrl (Windows) atau Cmd (Mac) untuk memilih beberapa metode</p>
+      </div>
+      <h3 class="text-lg font-bold text-amber-900 border-b-2 border-amber-300 pb-2 pt-4">Tipe LKPD (Lembar Kerja Peserta Didik)</h3>
+      <div><label class="block text-sm font-semibold mb-2 text-amber-900">Pilih Tipe LKPD (dapat memilih lebih dari satu)</label> <select name="tipeLkpd" multiple required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none" style="min-height: 150px;"> <option value="Essay">Soal Essay</option> <option value="Pilihan Ganda">Soal Pilihan Ganda</option> <option value="Menjodohkan">Soal Menjodohkan</option> <option value="Isian Singkat">Soal Isian Singkat</option> <option value="Benar Salah">Soal Benar/Salah</option> <option value="Menghubungkan Gambar">Menghubungkan Gambar dengan Konsep</option> </select>
+       <p class="text-xs text-amber-600 mt-1">Tekan Ctrl (Windows) atau Cmd (Mac) untuk memilih beberapa tipe LKPD</p>
+      </div>
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-lg p-4 mt-4">
+       <p class="text-amber-900 text-sm"><strong>🤖 AI-Powered Generator:</strong> Modul ajar akan digenerate secara otomatis menggunakan teknologi AI untuk menghasilkan konten yang profesional, komprehensif, dan sesuai dengan standar kurikulum terkini.</p>
+      </div>
+      <h3 class="text-lg font-bold text-amber-900 border-b-2 border-amber-300 pb-2 pt-4">Data Pengesahan</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">Tempat Pengesahan</label> <input type="text" name="tempatPengesahan" required placeholder="Contoh: Dumai" class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none">
+       </div>
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">Tanggal Pengesahan</label> <input type="text" name="tanggalPengesahan" required placeholder="Contoh: 15 Januari 2025" class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none">
+       </div>
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">Nama Kepala Sekolah</label> <input type="text" name="kepala" required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none">
+       </div>
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">NIP Kepala Sekolah</label> <input type="text" name="nipKepala" required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none">
+       </div>
+       <div><label class="block text-sm font-semibold mb-2 text-amber-900">NIP Guru</label> <input type="text" name="nipGuru" required class="form-input w-full px-4 py-2 border-2 border-amber-200 rounded-lg focus:border-amber-500 focus:outline-none">
+       </div>
+      </div><button type="submit" id="submitButton" class="btn-generate w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-lg"> Generate Modul Ajar dengan AI </button>
+     </form>
+    </div><!-- Document Output -->
+    <div id="documentOutput" class="hidden">
+     <div class="no-print mb-6 flex gap-4 justify-center flex-wrap"><button onclick="downloadPDF()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg transition-all"> 📄 Download PDF </button> <button onclick="downloadWord()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition-all"> 📝 Download Word </button> <button onclick="location.reload()" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-6 rounded-lg transition-all"> 🔄 Buat Baru </button>
+     </div>
+     <div id="documentContent"><!-- Content will be generated here -->
+     </div>
+    </div>
+   </div>
+  </div><!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+   <div class="spinner"></div>
+   <p class="text-white mt-4 text-lg">Generating modul dengan AI...</p>
+  </div>
+  <script>
+    const defaultConfig = {
+      app_title: "PERENCANAAN PEMBELAJARAN MENDALAM",
+      submit_button_text: "Generate Modul Ajar dengan AI"
+    };
+
+    async function onConfigChange(config) {
+      const appTitle = config.app_title || defaultConfig.app_title;
+      const submitButtonText = config.submit_button_text || defaultConfig.submit_button_text;
+
+      const appTitleEl = document.getElementById('appTitle');
+      const submitButtonEl = document.getElementById('submitButton');
+      
+      if (appTitleEl) appTitleEl.textContent = appTitle;
+      if (submitButtonEl) submitButtonEl.textContent = submitButtonText;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["app_title", config.app_title || defaultConfig.app_title],
+        ["submit_button_text", config.submit_button_text || defaultConfig.submit_button_text]
+      ]);
+    }
+
+    (async function initializeApp() {
+      if (window.elementSdk) {
+        await window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues
+        });
+      }
+    })();
+
+    const laguDatabase = {
+      "indonesia raya": "https://www.youtube.com/watch?v=lCOzDZs_4WE",
+      "garuda pancasila": "https://www.youtube.com/watch?v=kWRsWDQc1Ec",
+      "bagimu negeri": "https://www.youtube.com/watch?v=pJyz8FhPqgA",
+      "tanah airku": "https://www.youtube.com/watch?v=1w8zmRKCqYw",
+      "mengheningkan cipta": "https://www.youtube.com/watch?v=iPJPpj9tVlA",
+      "maju tak gentar": "https://www.youtube.com/watch?v=1w8zmRKCqYw",
+      "berkibarlah benderaku": "https://www.youtube.com/watch?v=mZwHXwWJpb0",
+      "satu nusa satu bangsa": "https://www.youtube.com/watch?v=PfFLKqBOjVg",
+      "hari merdeka": "https://www.youtube.com/watch?v=LvOy5AWK_Js",
+      "ibu kita kartini": "https://www.youtube.com/watch?v=yqO4Mg9Qvik",
+      "rayuan pulau kelapa": "https://www.youtube.com/watch?v=JRQYEfRbOAk",
+      "gugur bunga": "https://www.youtube.com/watch?v=pD7fGfhAqPs",
+      "halo halo bandung": "https://www.youtube.com/watch?v=c4SXRFlD5vU",
+      "syukur": "https://www.youtube.com/watch?v=t3QmGzPFLH0",
+      "dari sabang sampai merauke": "https://www.youtube.com/watch?v=gfT2bNNlIXI"
+    };
+
+    function getLinkLagu(namaLagu) {
+      const laguLower = namaLagu.toLowerCase().trim();
+      for (const key in laguDatabase) {
+        if (laguLower.includes(key) || key.includes(laguLower)) {
+          return laguDatabase[key];
+        }
+      }
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(namaLagu + " lagu nasional")}`;
+    }
+
+    function parseWaktu(waktu, jumlahPertemuan) {
+      const matches = waktu.match(/(\d+)\s*x\s*(\d+)/);
+      if (matches) {
+        const jp = parseInt(matches[1]);
+        const menitPerJP = parseInt(matches[2]);
+        const totalMenitPerPertemuan = jp * menitPerJP;
+        
+        // Untuk setiap pertemuan: awal 10 menit, penutup 10 menit, sisanya inti
+        const awal = 10;
+        const penutup = 10;
+        const inti = totalMenitPerPertemuan - awal - penutup;
+        
+        return { awal, inti, penutup, totalMenitPerPertemuan, jp, menitPerJP };
+      }
+      
+      // Default
+      return { awal: 10, inti: 50, penutup: 10, totalMenitPerPertemuan: 70, jp: 2, menitPerJP: 35 };
+    }
+
+    function getJabatanGuru(mapel) {
+      const mapelLower = mapel.toLowerCase();
+      if (mapelLower.includes('pjok') || mapelLower.includes('penjas')) {
+        return 'Guru PJOK';
+      } else if (mapelLower.includes('agama') || mapelLower.includes('pai')) {
+        return 'Guru Agama';
+      } else if (mapelLower.includes('inggris') || mapelLower.includes('english')) {
+        return 'Guru Bahasa Inggris';
+      }
+      return 'Guru Kelas';
+    }
+
+    function generatePertanyaanPemantik(topik, materi) {
+      const pertanyaan = [
+        `Apa yang kalian ketahui tentang ${topik}? Coba ceritakan pengalaman kalian yang berkaitan dengan ${materi}!`,
+        `Pernahkah kalian menemui atau mengalami situasi yang berhubungan dengan ${topik} dalam kehidupan sehari-hari? Bagaimana perasaan kalian saat itu?`,
+        `Menurut kalian, mengapa ${materi} penting untuk kita pelajari? Apa manfaatnya bagi kehidupan kita?`
+      ];
+      return pertanyaan;
+    }
+
+    function generateLearningSteps(model, topik, materi, jumlahPertemuan, waktuPembagian) {
+      const templates = {
+        'Problem Based Learning': {
+          kegiatanAwal: [
+            'Guru mengucapkan salam dan memimpin doa (Adab berdoa)',
+            'Guru melakukan presensi dan memeriksa kesiapan murid',
+            'Apersepsi: Guru mengaitkan materi dengan pengalaman murid',
+            `Motivasi: Guru menyampaikan manfaat mempelajari ${topik} dalam kehidupan sehari-hari dengan memberikan contoh konkret`,
+            'PERTANYAAN_PEMANTIK',
+            'Guru menyampaikan tujuan pembelajaran dan garis besar kegiatan yang akan dilakukan'
+          ],
+          langkah: [
+            {
+              judul: `Orientasi Masalah`,
+              rincian: [
+                `Guru menyajikan masalah kontekstual terkait ${topik} yang autentik dan relevan dengan kehidupan sehari-hari murid`,
+                `Masalah dirancang untuk memicu rasa ingin tahu dan mendorong murid berpikir kritis`,
+                `Murid mengidentifikasi aspek-aspek penting dari masalah yang disajikan`,
+                `Guru memfasilitasi diskusi untuk memastikan pemahaman murid terhadap masalah`
+              ]
+            },
+            {
+              judul: `Mengorganisasi Murid`,
+              rincian: [
+                `Guru membagi murid dalam kelompok-kelompok kecil heterogen (4-5 orang)`,
+                `Menjelaskan tugas penyelidikan terkait ${materi} kepada setiap kelompok`,
+                `Setiap kelompok diberikan lembar kerja dan panduan investigasi`,
+                `Kelompok mendiskusikan pembagian peran dan tanggung jawab masing-masing anggota`
+              ]
+            },
+            {
+              judul: `Membimbing Penyelidikan`,
+              rincian: [
+                `Murid secara aktif mengumpulkan informasi dari berbagai sumber (buku, internet, narasumber)`,
+                `Melakukan observasi dan eksperimen sederhana terkait ${topik}`,
+                `Menganalisis data dan informasi yang telah dikumpulkan`,
+                `Guru berkeliling memberikan scaffolding dan pertanyaan produktif untuk membimbing proses penyelidikan`
+              ]
+            },
+            {
+              judul: `Mengembangkan dan Menyajikan`,
+              rincian: [
+                `Kelompok menyusun solusi permasalahan berdasarkan data yang telah dikumpulkan`,
+                `Mempersiapkan presentasi hasil penyelidikan menggunakan media yang kreatif (poster, diagram, atau digital)`,
+                `Setiap kelompok mempresentasikan hasil penyelidikan di depan kelas`,
+                `Kelompok lain memberikan tanggapan dan pertanyaan konstruktif`
+              ]
+            },
+            {
+              judul: `Menganalisis dan Mengevaluasi`,
+              rincian: [
+                `Murid dan guru menganalisis proses pemecahan masalah secara mendalam`,
+                `Mengevaluasi kualitas solusi yang dihasilkan oleh setiap kelompok`,
+                `Mengidentifikasi pembelajaran yang dapat ditransfer ke konteks lain`,
+                `Mendiskusikan kekuatan dan area perbaikan dari solusi yang dipresentasikan`
+              ]
+            }
+          ],
+          kegiatanPenutup: [
+            {
+              judul: 'Refleksi',
+              rincian: [
+                'Murid merefleksikan proses pembelajaran menggunakan strategi think-pair-share atau jurnal reflektif',
+                'Mengungkapkan apa yang dipelajari dan pemahaman baru yang diperoleh',
+                'Mengidentifikasi kesulitan yang dihadapi dan bagaimana mengatasinya',
+                'Mendiskusikan strategi pembelajaran yang paling efektif'
+              ]
+            },
+            {
+              judul: 'Kesimpulan',
+              rincian: [
+                `Guru memfasilitasi murid untuk bersama-sama menyimpulkan konsep kunci dari ${topik}`,
+                'Mengaitkan kesimpulan dengan capaian pembelajaran yang telah ditetapkan',
+                'Menegaskan kembali poin-poin penting yang harus dipahami murid',
+                'Membangun koneksi antara pembelajaran hari ini dengan konsep yang lebih luas'
+              ]
+            },
+            {
+              judul: 'Tindak Lanjut',
+              rincian: [
+                'Guru memberikan penugasan diferensiasi untuk memperdalam pemahaman',
+                'Penugasan dapat berupa proyek mini, observasi di rumah, atau studi kasus tambahan',
+                'Memberikan preview materi selanjutnya untuk membangun koneksi antar pembelajaran',
+                'Guru menyampaikan kalimat inspiratif: "Ilmu hari ini mungkin terasa kecil, tapi dampaknya akan sangat besar untuk masa depan kalian!"',
+                'Guru menutup pembelajaran dengan doa dan salam (Adab berdoa)'
+              ]
+            }
+          ]
+        },
+        'Project Based Learning': {
+          kegiatanAwal: [
+            'Guru mengucapkan salam dan memimpin doa (Adab berdoa)',
+            'Guru melakukan presensi dan membangun suasana positif',
+            'Apersepsi: Guru menggali pengetahuan awal murid tentang materi',
+            `Orientasi Proyek: Guru menjelaskan gambaran proyek terkait ${topik} yang akan dikerjakan murid secara kolaboratif`,
+            'PERTANYAAN_PEMANTIK',
+            'Ice breaking untuk membangun semangat dan kesiapan menghadapi tantangan proyek'
+          ],
+          langkah: [
+            {
+              judul: `Penentuan Pertanyaan Mendasar`,
+              rincian: [
+                `Guru memfasilitasi murid merumuskan pertanyaan esensial dan mendalam yang akan dijawab melalui proyek ${topik}`,
+                `Pertanyaan dirancang untuk mendorong eksplorasi dan inovasi`,
+                `Murid berdiskusi untuk mengidentifikasi pertanyaan yang paling menarik dan menantang`,
+                `Guru membantu murid memfokuskan pertanyaan agar dapat dijawab melalui proyek`
+              ]
+            },
+            {
+              judul: `Menyusun Perencanaan Proyek`,
+              rincian: [
+                `Murid merancang langkah-langkah kerja secara sistematis untuk proyek ${materi}`,
+                `Membagi tugas dan peran dalam kelompok berdasarkan kekuatan masing-masing anggota`,
+                `Menentukan sumber daya yang diperlukan (bahan, alat, informasi)`,
+                `Mengidentifikasi potensi hambatan dan strategi mengatasinya`
+              ]
+            },
+            {
+              judul: `Menyusun Jadwal`,
+              rincian: [
+                `Kelompok menyusun timeline proyek dengan bimbingan guru`,
+                `Menentukan milestone penting dan deadline setiap tahapan`,
+                `Membuat sistem monitoring progress untuk memastikan proyek berjalan sesuai rencana`,
+                `Guru membantu murid membuat jadwal yang realistis namun menantang`
+              ]
+            },
+            {
+              judul: `Memonitor dan Membimbing`,
+              rincian: [
+                `Guru secara aktif memantau kemajuan proyek melalui checkpoint berkala`,
+                `Memberikan feedback konstruktif untuk perbaikan proses dan produk`,
+                `Membimbing murid dalam menghadapi kendala yang muncul`,
+                `Mendorong kreativitas, inovasi, dan pemikiran out-of-the-box`
+              ]
+            },
+            {
+              judul: `Menguji Hasil dan Evaluasi`,
+              rincian: [
+                `Murid mempresentasikan hasil proyek ${topik} kepada audiens (kelas atau komunitas sekolah)`,
+                `Audiens memberikan tanggapan dan pertanyaan`,
+                `Guru dan murid mengevaluasi proses dan produk menggunakan rubrik yang telah disepakati bersama`,
+                `Mendiskusikan pembelajaran dan peningkatan untuk proyek selanjutnya`
+              ]
+            }
+          ],
+          kegiatanPenutup: [
+            {
+              judul: 'Refleksi',
+              rincian: [
+                'Murid merefleksikan proses pengerjaan proyek dari awal hingga akhir',
+                'Mengidentifikasi pembelajaran yang diperoleh dan keterampilan yang berkembang',
+                'Mendiskusikan apa yang berhasil dan apa yang bisa diperbaiki',
+                'Menghargai kontribusi setiap anggota kelompok'
+              ]
+            },
+            {
+              judul: 'Kesimpulan',
+              rincian: [
+                `Guru menegaskan kembali konsep penting dari ${materi}`,
+                'Mengaitkan hasil proyek dengan capaian pembelajaran',
+                'Memberikan apresiasi atas usaha, kreativitas, dan hasil kerja murid',
+                'Guru memberikan insight tentang aplikasi pembelajaran dalam kehidupan nyata'
+              ]
+            },
+            {
+              judul: 'Tindak Lanjut',
+              rincian: [
+                'Mendokumentasikan hasil proyek untuk portfolio pembelajaran',
+                'Memberikan saran untuk pengembangan proyek lebih lanjut',
+                'Mengaitkan dengan proyek atau pembelajaran di masa depan',
+                'Guru menyampaikan kalimat inspiratif: "Setiap proyek yang kalian selesaikan hari ini adalah investasi untuk kesuksesan masa depan!"',
+                'Guru menutup pembelajaran dengan doa dan salam (Adab berdoa)'
+              ]
+            }
+          ]
+        },
+        'Discovery Learning': {
+          kegiatanAwal: [
+            'Guru mengucapkan salam dan memimpin doa (Adab berdoa)',
+            'Guru melakukan presensi dan mengkondisikan kelas',
+            'Apersepsi: Guru memberikan pertanyaan pemantik tentang pengalaman murid',
+            `Orientasi: Guru menyampaikan tujuan pembelajaran tentang ${topik}`,
+            'Guru menciptakan suasana belajar yang kondusif untuk eksplorasi dan penemuan'
+          ],
+          langkah: [
+            {
+              judul: `Stimulasi`,
+              rincian: [`Guru memberikan stimulus berupa fenomena menarik, gambar provokatif, video inspiratif, atau demonstrasi terkait ${topik} untuk memunculkan rasa ingin tahu dan pertanyaan spontan dari murid`]
+            },
+            {
+              judul: `Identifikasi Masalah`,
+              rincian: [`Murid mengidentifikasi dan merumuskan pertanyaan-pertanyaan investigatif terkait ${materi} yang ingin dipelajari. Guru memfasilitasi murid untuk mengembangkan pertanyaan yang produktif dan fokus`]
+            },
+            {
+              judul: `Pengumpulan Data`,
+              rincian: [`Murid secara mandiri dan kelompok mengumpulkan informasi dari berbagai sumber (buku, internet, narasumber, eksperimen) untuk menjawab pertanyaan seputar ${topik}. Guru menyediakan beragam sumber belajar`]
+            },
+            {
+              judul: `Pengolahan Data`,
+              rincian: [`Murid mengolah, menganalisis, dan menginterpretasi data yang telah dikumpulkan secara kritis. Mereka mengidentifikasi pola, membuat kategorisasi, dan menemukan hubungan antar konsep`]
+            },
+            {
+              judul: `Verifikasi dan Generalisasi`,
+              rincian: [`Murid memverifikasi temuan mereka dengan teori yang ada atau melalui eksperimen lanjutan, kemudian membuat kesimpulan umum tentang konsep ${topik} yang dapat diaplikasikan dalam berbagai konteks`]
+            }
+          ],
+          kegiatanPenutup: [
+            {
+              judul: 'Refleksi',
+              rincian: [
+                'Murid mengungkapkan kesan dan pembelajaran yang diperoleh melalui proses discovery',
+                'Mendiskusikan tantangan yang dihadapi dan cara mengatasinya',
+                'Mengevaluasi efektivitas strategi penyelidikan yang digunakan'
+              ]
+            },
+            {
+              judul: 'Konfirmasi',
+              rincian: [
+                `Guru memberikan penguatan terhadap temuan murid tentang ${materi} dan meluruskan miskonsepsi jika ada`,
+                'Mengaitkan temuan dengan aplikasi dalam kehidupan nyata',
+                'Memberikan contoh tambahan untuk memperkuat pemahaman'
+              ]
+            },
+            {
+              judul: 'Tindak Lanjut',
+              rincian: [
+                'Guru memberikan soal atau tugas untuk mengukur pemahaman murid',
+                'Memberikan tantangan baru untuk eksplorasi lebih lanjut',
+                'Guru menyampaikan kalimat inspiratif: "Setiap penemuan dimulai dari rasa ingin tahu. Teruslah bertanya dan menggali!"',
+                'Guru menutup pembelajaran dengan doa dan salam (Adab berdoa)'
+              ]
+            }
+          ]
+        },
+        'Inquiry Learning': {
+          kegiatanAwal: [
+            'Guru mengucapkan salam dan memimpin doa (Adab berdoa)',
+            'Guru melakukan presensi dan mempersiapkan kondisi belajar',
+            'Apersepsi: Guru menggali pengetahuan awal murid melalui tanya jawab',
+            `Orientasi: Guru menyampaikan fenomena menarik terkait ${topik}`,
+            'Guru membangun mindset inkuiri dan rasa ingin tahu murid'
+          ],
+          langkah: [
+            {
+              judul: `Merumuskan Masalah`,
+              rincian: [`Murid mengidentifikasi dan merumuskan pertanyaan penelitian yang spesifik dan terukur terkait ${topik} yang akan diselidiki. Guru membimbing murid untuk membuat pertanyaan yang investigatif`]
+            },
+            {
+              judul: `Mengajukan Hipotesis`,
+              rincian: [`Murid membuat dugaan sementara atau prediksi berdasarkan pengetahuan awal tentang ${materi}. Hipotesis harus dapat diuji dan logis`]
+            },
+            {
+              judul: `Mengumpulkan Data`,
+              rincian: [`Murid melakukan investigasi sistematis, observasi terstruktur, dan eksperimen terkontrol untuk mengumpulkan data yang relevan dengan ${topik}. Mereka mencatat temuan dengan teliti`]
+            },
+            {
+              judul: `Menguji Hipotesis`,
+              rincian: [`Murid menganalisis data yang diperoleh menggunakan metode yang tepat, membandingkannya dengan hipotesis yang telah dibuat, dan menentukan apakah hipotesis diterima atau ditolak`]
+            },
+            {
+              judul: `Merumuskan Kesimpulan`,
+              rincian: [`Murid menyusun kesimpulan berdasarkan hasil analisis data dan mengkomunikasikan temuannya melalui presentasi ilmiah atau laporan tertulis`]
+            }
+          ],
+          kegiatanPenutup: [
+            {
+              judul: 'Refleksi',
+              rincian: [
+                'Murid merefleksikan proses inkuiri ilmiah dan konsep yang dipelajari',
+                'Mengevaluasi kekuatan dan kelemahan dari hipotesis yang dibuat',
+                'Mendiskusikan pembelajaran yang dapat ditransfer ke konteks lain'
+              ]
+            },
+            {
+              judul: 'Generalisasi',
+              rincian: [
+                `Guru membantu murid membuat generalisasi konsep ${materi} yang dapat diterapkan dalam situasi berbeda`,
+                'Mengidentifikasi pola dan prinsip umum dari hasil penyelidikan',
+                'Mengaitkan dengan konsep ilmiah yang lebih luas'
+              ]
+            },
+            {
+              judul: 'Tindak Lanjut',
+              rincian: [
+                'Guru memberikan tantangan baru atau pertanyaan lanjutan untuk mengembangkan inkuiri lebih lanjut',
+                'Mendorong murid untuk terus mengembangkan sikap ilmiah',
+                'Guru menyampaikan kalimat inspiratif: "Ilmuwan hebat tidak takut salah, mereka belajar dari setiap percobaan. Kalian adalah ilmuwan masa depan!"',
+                'Guru menutup pembelajaran dengan doa dan salam (Adab berdoa)'
+              ]
+            }
+          ]
+        },
+        'Cooperative Learning': {
+          kegiatanAwal: [
+            'Guru mengucapkan salam dan memimpin doa (Adab berdoa)',
+            'Guru melakukan presensi dan mengkondisikan kelas',
+            'Apersepsi: Guru mengaitkan materi dengan pengetahuan sebelumnya',
+            `Orientasi: Guru menjelaskan pentingnya kerja sama dalam mempelajari ${topik}`,
+            'Guru membangun team building untuk menciptakan kesiapan kolaborasi'
+          ],
+          langkah: [
+            {
+              judul: `Pembentukan Kelompok`,
+              rincian: [`Guru membagi murid dalam kelompok heterogen (4-5 orang) berdasarkan kemampuan, gender, dan latar belakang. Setiap anggota diberi peran spesifik (ketua, sekretaris, penyaji, dsb)`]
+            },
+            {
+              judul: `Penyampaian Materi`,
+              rincian: [`Guru menyampaikan materi ${topik} secara ringkas dan jelas, kemudian memberikan tugas kelompok terkait ${materi} yang menuntut interdependensi positif`]
+            },
+            {
+              judul: `Kerja Kelompok`,
+              rincian: [`Murid bekerja dalam kelompok untuk menyelesaikan tugas, saling berbagi pengetahuan, mendiskusikan konsep, dan memastikan setiap anggota memahami materi. Guru memfasilitasi dengan teknik think-pair-share atau jigsaw`]
+            },
+            {
+              judul: `Presentasi Kelompok`,
+              rincian: [`Setiap kelompok mempresentasikan hasil diskusi mereka tentang ${topik}. Kelompok lain memberikan tanggapan, pertanyaan, dan masukan konstruktif`]
+            },
+            {
+              judul: `Evaluasi Kelompok`,
+              rincian: [`Guru dan murid mengevaluasi proses kerja kelompok dan hasil yang dicapai. Murid melakukan evaluasi diri (self-assessment) dan evaluasi sejawat (peer-assessment)`]
+            }
+          ],
+          kegiatanPenutup: [
+            {
+              judul: 'Refleksi',
+              rincian: [
+                'Murid merefleksikan pengalaman bekerja dalam kelompok dan pembelajaran yang diperoleh',
+                'Mengevaluasi kontribusi diri sendiri dan anggota kelompok lainnya',
+                'Mengidentifikasi keterampilan kolaborasi yang berkembang'
+              ]
+            },
+            {
+              judul: 'Kesimpulan',
+              rincian: [
+                `Guru dan murid menyimpulkan konsep penting dari ${materi}`,
+                'Mengaitkan pembelajaran dengan capaian pembelajaran yang ditetapkan',
+                'Menegaskan pentingnya kerja sama dalam mencapai tujuan bersama'
+              ]
+            },
+            {
+              judul: 'Tindak Lanjut',
+              rincian: [
+                'Guru memberikan penghargaan kepada kelompok yang menunjukkan kerja sama terbaik',
+                'Guru menekankan nilai-nilai kolaborasi dan gotong royong',
+                'Guru menyampaikan kalimat inspiratif: "Bersama kita kuat, bersama kita bisa! Teruslah bekerja sama untuk mencapai mimpi kalian!"',
+                'Guru menutup pembelajaran dengan doa dan salam (Adab berdoa)'
+              ]
+            }
+          ]
+        },
+        'Blended Learning': {
+          kegiatanAwal: [
+            'Guru mengucapkan salam dan memimpin doa (Adab berdoa)',
+            'Guru melakukan presensi dan memeriksa kesiapan teknologi',
+            'Apersepsi: Guru menghubungkan materi dengan pembelajaran online sebelumnya',
+            `Orientasi: Guru menjelaskan integrasi pembelajaran tatap muka dan online untuk ${topik}`,
+            'Guru memastikan semua murid dapat mengakses platform digital yang digunakan'
+          ],
+          langkah: [
+            {
+              judul: `Pembelajaran Online Asinkron`,
+              rincian: [`Murid telah mempelajari materi dasar ${topik} melalui video pembelajaran, modul digital, atau e-learning sebelum kelas tatap muka. Guru memantau progress melalui dashboard LMS`]
+            },
+            {
+              judul: `Diskusi Tatap Muka`,
+              rincian: [`Di kelas, guru memfasilitasi diskusi mendalam tentang ${materi} berdasarkan pembelajaran online yang telah dilakukan. Murid berbagi pemahaman, mengajukan pertanyaan, dan mengklarifikasi konsep`]
+            },
+            {
+              judul: `Aktivitas Kolaboratif`,
+              rincian: [`Murid melakukan aktivitas hands-on, eksperimen, atau project work secara kolaboratif di kelas untuk mengaplikasikan pengetahuan ${topik} yang telah dipelajari secara online`]
+            },
+            {
+              judul: `Pembelajaran Online Sinkron/Asinkron`,
+              rincian: [`Murid melanjutkan pembelajaran melalui platform digital dengan mengerjakan kuis interaktif, forum diskusi, atau tugas kolaboratif online untuk memperdalam pemahaman`]
+            },
+            {
+              judul: `Evaluasi Hybrid`,
+              rincian: [`Guru mengevaluasi pembelajaran murid melalui kombinasi asesmen online (kuis digital, e-portfolio) dan tatap muka (presentasi, observasi, proyek) untuk mengukur pencapaian komprehensif`]
+            }
+          ],
+          kegiatanPenutup: [
+            {
+              judul: 'Refleksi',
+              rincian: [
+                'Murid merefleksikan pengalaman pembelajaran hybrid dan efektivitas metode ini',
+                'Mengevaluasi keseimbangan antara pembelajaran online dan tatap muka',
+                'Mengidentifikasi preferensi dan tantangan dalam pembelajaran blended'
+              ]
+            },
+            {
+              judul: 'Kesimpulan',
+              rincian: [
+                `Guru merangkum pembelajaran tatap muka dan mengingatkan tugas online yang harus diselesaikan terkait ${materi}`,
+                'Menegaskan koneksi antara aktivitas online dan offline',
+                'Memberikan klarifikasi akhir terhadap pertanyaan murid'
+              ]
+            },
+            {
+              judul: 'Tindak Lanjut',
+              rincian: [
+                'Guru memberikan link materi online untuk pertemuan selanjutnya',
+                'Memastikan semua murid memahami ekspektasi pembelajaran online',
+                'Guru menyampaikan kalimat inspiratif: "Teknologi adalah jendela dunia. Manfaatkan dengan bijak untuk terus belajar dan berkembang!"',
+                'Guru menutup pembelajaran dengan doa dan salam (Adab berdoa)'
+              ]
+            }
+          ]
+        }
+      };
+
+      let selectedTemplate = templates['Problem Based Learning'];
+      for (const key in templates) {
+        if (model.includes(key)) {
+          selectedTemplate = templates[key];
+          break;
+        }
+      }
+
+      if (jumlahPertemuan > 1) {
+        const pertemuanLangkah = [];
+        const langkahPerPertemuan = Math.ceil(selectedTemplate.langkah.length / jumlahPertemuan);
+        
+        for (let i = 0; i < jumlahPertemuan; i++) {
+          const start = i * langkahPerPertemuan;
+          const end = Math.min(start + langkahPerPertemuan, selectedTemplate.langkah.length);
+          const langkahPertemuan = selectedTemplate.langkah.slice(start, end);
+          
+          pertemuanLangkah.push({
+            nomor: i + 1,
+            langkah: langkahPertemuan
+          });
+        }
+        
+        selectedTemplate.pertemuan = pertemuanLangkah;
+      } else {
+        selectedTemplate.pertemuan = [{
+          nomor: 1,
+          langkah: selectedTemplate.langkah
+        }];
+      }
+
+      return selectedTemplate;
+    }
+
+    function generateSoalLKPD(tipeLkpd, topik, materi) {
+      const soalTemplates = {
+        'Essay': [
+          {
+            nomor: 1,
+            soal: `Jelaskan pengertian ${topik} dan berikan contoh penerapannya dalam kehidupan sehari-hari!`,
+            jawaban: `(Murid menjelaskan konsep ${topik} dengan bahasa sendiri dan memberikan minimal 2 contoh konkret)`
+          },
+          {
+            nomor: 2,
+            soal: `Mengapa ${materi} penting untuk dipelajari? Uraikan pendapat Anda dengan argumentasi yang jelas!`,
+            jawaban: `(Murid menguraikan pentingnya mempelajari ${materi} dengan minimal 3 alasan yang logis)`
+          },
+          {
+            nomor: 3,
+            soal: `Bagaimana cara menerapkan konsep ${topik} dalam menyelesaikan permasalahan nyata? Berikan contoh konkret!`,
+            jawaban: `(Murid menjelaskan langkah-langkah penerapan dengan contoh kasus spesifik)`
+          },
+          {
+            nomor: 4,
+            soal: `Analisis keterkaitan antara ${materi} dengan bidang ilmu lainnya! Jelaskan minimal 2 keterkaitan!`,
+            jawaban: `(Murid menganalisis hubungan ${materi} dengan bidang ilmu lain secara logis)`
+          },
+          {
+            nomor: 5,
+            soal: `Berdasarkan pemahaman Anda tentang ${topik}, buatlah sebuah rencana atau proyek sederhana yang dapat dilakukan untuk menerapkan konsep tersebut!`,
+            jawaban: `(Murid merancang rencana/proyek yang sistematis dan aplikatif)`
+          }
+        ],
+        'Pilihan Ganda': [
+          {
+            nomor: 1,
+            soal: `Apa yang dimaksud dengan ${topik}?`,
+            pilihan: [
+              `Konsep fundamental yang berkaitan dengan ${materi} dan memiliki aplikasi praktis dalam kehidupan`,
+              `Teori abstrak tanpa kaitan dengan kehidupan nyata`,
+              `Metode pembelajaran yang hanya digunakan di sekolah`,
+              `Prosedur standar yang harus dihafalkan`
+            ],
+            jawaban: 'A'
+          },
+          {
+            nomor: 2,
+            soal: `Manakah yang merupakan contoh penerapan ${topik} dalam kehidupan sehari-hari?`,
+            pilihan: [
+              `Menghafal definisi tanpa memahami konsepnya`,
+              `Mengaplikasikan konsep ${materi} untuk menyelesaikan masalah praktis`,
+              `Mengabaikan teori dan hanya fokus pada hafalan`,
+              `Menunda pembelajaran hingga ujian`
+            ],
+            jawaban: 'B'
+          },
+          {
+            nomor: 3,
+            soal: `Mengapa penting mempelajari ${materi}?`,
+            pilihan: [
+              `Hanya untuk memenuhi persyaratan kurikulum`,
+              `Karena akan diujikan dalam tes`,
+              `Untuk mengembangkan pemahaman dan keterampilan yang aplikatif dalam kehidupan`,
+              `Karena mudah dipelajari`
+            ],
+            jawaban: 'C'
+          },
+          {
+            nomor: 4,
+            soal: `Karakteristik utama dari ${topik} adalah...`,
+            pilihan: [
+              `Bersifat teoritis tanpa aplikasi praktis`,
+              `Mengintegrasikan pemahaman konseptual dengan penerapan kontekstual`,
+              `Hanya dapat dipelajari melalui hafalan`,
+              `Tidak berkaitan dengan kehidupan nyata`
+            ],
+            jawaban: 'B'
+          },
+          {
+            nomor: 5,
+            soal: `Langkah pertama dalam menerapkan konsep ${topik} adalah...`,
+            pilihan: [
+              `Langsung menghafalkan semua rumus dan definisi`,
+              `Memahami konsep dasar dan konteks penerapannya`,
+              `Mengabaikan teori dan langsung praktik`,
+              `Menunggu instruksi tanpa berinisiatif`
+            ],
+            jawaban: 'B'
+          }
+        ],
+        'Menjodohkan': [
+          {
+            nomor: 1,
+            instruksi: `Jodohkan konsep di kolom A dengan penjelasan yang tepat di kolom B!`,
+            kolomA: [
+              `Konsep dasar ${topik}`,
+              `Penerapan ${materi}`,
+              `Manfaat mempelajari ${topik}`,
+              `Karakteristik ${topik}`,
+              `Contoh ${materi} dalam kehidupan`
+            ],
+            kolomB: [
+              `Mengembangkan pemahaman dan keterampilan praktis`,
+              `Pemahaman fundamental tentang ${materi}`,
+              `Situasi nyata yang relevan dengan ${topik}`,
+              `Implementasi konsep dalam konteks spesifik`,
+              `Bersifat aplikatif dan kontekstual`
+            ],
+            jawaban: {
+              '1': 'B',
+              '2': 'D',
+              '3': 'A',
+              '4': 'E',
+              '5': 'C'
+            }
+          }
+        ],
+        'Isian Singkat': [
+          {
+            nomor: 1,
+            soal: `${topik} adalah __________ yang berkaitan dengan ${materi}.`,
+            jawaban: 'konsep/teori/pendekatan'
+          },
+          {
+            nomor: 2,
+            soal: `Penerapan ${topik} dalam kehidupan sehari-hari dapat ditemukan pada __________.`,
+            jawaban: '(contoh konkret sesuai materi)'
+          },
+          {
+            nomor: 3,
+            soal: `Manfaat utama mempelajari ${materi} adalah __________.`,
+            jawaban: 'mengembangkan pemahaman dan keterampilan'
+          },
+          {
+            nomor: 4,
+            soal: `Karakteristik penting dari ${topik} adalah bersifat __________ dan __________.`,
+            jawaban: 'aplikatif, kontekstual'
+          },
+          {
+            nomor: 5,
+            soal: `Untuk memahami ${materi} dengan baik, diperlukan __________ dan __________.`,
+            jawaban: 'pemahaman konsep, praktik berkelanjutan'
+          }
+        ],
+        'Benar Salah': [
+          {
+            nomor: 1,
+            pernyataan: `${topik} merupakan konsep yang hanya bersifat teoritis tanpa aplikasi praktis.`,
+            jawaban: 'Salah',
+            alasan: `${topik} memiliki aplikasi praktis yang sangat relevan dalam kehidupan sehari-hari`
+          },
+          {
+            nomor: 2,
+            pernyataan: `Mempelajari ${materi} dapat membantu mengembangkan keterampilan berpikir kritis dan problem solving.`,
+            jawaban: 'Benar',
+            alasan: `Pembelajaran ${materi} mengembangkan kemampuan analisis dan pemecahan masalah`
+          },
+          {
+            nomor: 3,
+            pernyataan: `${topik} hanya dapat dipahami melalui hafalan tanpa memerlukan pemahaman konseptual.`,
+            jawaban: 'Salah',
+            alasan: 'Pemahaman konseptual yang mendalam lebih penting daripada hafalan'
+          },
+          {
+            nomor: 4,
+            pernyataan: `Penerapan ${materi} dalam kehidupan nyata memerlukan pemahaman konteks dan adaptasi.`,
+            jawaban: 'Benar',
+            alasan: 'Setiap konteks memiliki karakteristik unik yang memerlukan adaptasi'
+          },
+          {
+            nomor: 5,
+            pernyataan: `Pembelajaran ${topik} tidak memerlukan kolaborasi dan dapat dilakukan secara individual saja.`,
+            jawaban: 'Salah',
+            alasan: 'Kolaborasi memperkaya pemahaman dan mengembangkan keterampilan sosial'
+          }
+        ],
+        'Menghubungkan Gambar': [
+          {
+            nomor: 1,
+            instruksi: `Hubungkan gambar/diagram konsep dengan penjelasan yang tepat!`,
+            items: [
+              {
+                gambar: `[Diagram: Konsep Dasar ${topik}]`,
+                deskripsi: `Ilustrasi menunjukkan elemen-elemen fundamental dari ${topik}`,
+                penjelasan: `Pemahaman dasar tentang ${materi} yang menjadi fondasi pembelajaran`
+              },
+              {
+                gambar: `[Diagram: Penerapan ${materi}]`,
+                deskripsi: `Ilustrasi menunjukkan aplikasi praktis dalam konteks nyata`,
+                penjelasan: `Implementasi konsep ${topik} dalam situasi kehidupan sehari-hari`
+              },
+              {
+                gambar: `[Diagram: Proses ${topik}]`,
+                deskripsi: `Ilustrasi menunjukkan tahapan atau langkah-langkah sistematis`,
+                penjelasan: `Urutan langkah dalam menerapkan ${materi} secara efektif`
+              },
+              {
+                gambar: `[Diagram: Hasil Penerapan]`,
+                deskripsi: `Ilustrasi menunjukkan outcome atau dampak dari penerapan`,
+                penjelasan: `Manfaat dan hasil yang diperoleh dari pemahaman ${topik}`
+              },
+              {
+                gambar: `[Diagram: Keterkaitan Konsep]`,
+                deskripsi: `Ilustrasi menunjukkan hubungan antar konsep dalam ${materi}`,
+                penjelasan: `Integrasi berbagai elemen ${topik} menjadi pemahaman holistik`
+              }
+            ]
+          }
+        ]
+      };
+
+      return soalTemplates[tipeLkpd] || soalTemplates['Essay'];
+    }
+
+    function generateDimensiProfilKelulusan(mapel, materi, topik) {
+      const allDimensi = [
+        {
+          nama: "Keimanan dan Ketakwaan terhadap Tuhan YME",
+          penjelasan: "Menunjukkan akhlak mulia, integritas, dan nilai-nilai spiritual dalam mempelajari"
+        },
+        {
+          nama: "Penalaran Kritis",
+          penjelasan: "Menganalisis informasi secara mendalam dan mengevaluasi konsep dengan logis"
+        },
+        {
+          nama: "Kreativitas",
+          penjelasan: "Menghasilkan ide-ide inovatif dan solusi kreatif dalam memahami"
+        },
+        {
+          nama: "Kolaborasi",
+          penjelasan: "Bekerja sama efektif dalam kelompok untuk mencapai tujuan pembelajaran"
+        },
+        {
+          nama: "Kewargaan",
+          penjelasan: "Memahami hak dan tanggung jawab sebagai warga negara dalam konteks"
+        },
+        {
+          nama: "Kemandirian",
+          penjelasan: "Menunjukkan inisiatif, tanggung jawab, dan ketahanan dalam belajar tentang"
+        },
+        {
+          nama: "Kesehatan",
+          penjelasan: "Memahami pentingnya kesejahteraan fisik dan mental dalam pembelajaran"
+        },
+        {
+          nama: "Komunikasi",
+          penjelasan: "Menyampaikan ide dan informasi secara efektif terkait"
+        }
+      ];
+
+      const mapelLower = mapel.toLowerCase();
+      const materiLower = materi.toLowerCase();
+      let selectedDimensi = [];
+
+      // Dimensi wajib untuk semua mapel
+      selectedDimensi.push(allDimensi[0]); // Keimanan
+      selectedDimensi.push(allDimensi[1]); // Penalaran Kritis
+
+      // Pilih 2 dimensi lagi berdasarkan mapel
+      if (mapelLower.includes('ipa') || mapelLower.includes('sains') || mapelLower.includes('science')) {
+        selectedDimensi.push(allDimensi[2]); // Kreativitas
+        selectedDimensi.push(allDimensi[3]); // Kolaborasi
+      } else if (mapelLower.includes('ips') || mapelLower.includes('sosial') || mapelLower.includes('pkn')) {
+        selectedDimensi.push(allDimensi[4]); // Kewargaan
+        selectedDimensi.push(allDimensi[7]); // Komunikasi
+      } else if (mapelLower.includes('pjok') || mapelLower.includes('penjas') || mapelLower.includes('olahraga')) {
+        selectedDimensi.push(allDimensi[6]); // Kesehatan
+        selectedDimensi.push(allDimensi[3]); // Kolaborasi
+      } else if (mapelLower.includes('seni') || mapelLower.includes('budaya')) {
+        selectedDimensi.push(allDimensi[2]); // Kreativitas
+        selectedDimensi.push(allDimensi[7]); // Komunikasi
+      } else if (mapelLower.includes('bahasa') || mapelLower.includes('indonesia') || mapelLower.includes('inggris')) {
+        selectedDimensi.push(allDimensi[7]); // Komunikasi
+        selectedDimensi.push(allDimensi[2]); // Kreativitas
+      } else if (mapelLower.includes('matematika') || mapelLower.includes('math')) {
+        selectedDimensi.push(allDimensi[2]); // Kreativitas
+        selectedDimensi.push(allDimensi[5]); // Kemandirian
+      } else if (mapelLower.includes('agama') || mapelLower.includes('pai')) {
+        selectedDimensi.push(allDimensi[5]); // Kemandirian
+        selectedDimensi.push(allDimensi[4]); // Kewargaan
+      } else {
+        // Default untuk mapel lainnya
+        selectedDimensi.push(allDimensi[2]); // Kreativitas
+        selectedDimensi.push(allDimensi[3]); // Kolaborasi
+      }
+
+      // Format output dengan penjelasan yang disesuaikan dengan materi
+      return selectedDimensi.map(d => ({
+        nama: d.nama,
+        penjelasan: `${d.penjelasan} ${topik}`
+      }));
+    }
+
+    function generateDaftarPustaka(materi, mapel) {
+      const tahunSekarang = new Date().getFullYear();
+      const pustaka = [
+        `Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (${tahunSekarang}). <em>Kurikulum Merdeka: Panduan Pembelajaran dan Asesmen Berbasis Kompetensi</em>. Jakarta: Kemendikbudristek.`,
+        `Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (${tahunSekarang}). <em>Buku Siswa ${mapel} untuk SD/MI: Pendekatan Pembelajaran Mendalam</em>. Jakarta: Pusat Kurikulum dan Perbukuan.`,
+        `Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (${tahunSekarang}). <em>Buku Guru ${mapel} untuk SD/MI: Panduan Implementasi Pembelajaran Berdiferensiasi</em>. Jakarta: Pusat Kurikulum dan Perbukuan.`,
+        `Arends, R.I. (2020). <em>Learning to Teach</em> (11th ed.). New York: McGraw-Hill Education.`,
+        `Joyce, B., Weil, M., & Calhoun, E. (2018). <em>Models of Teaching</em> (9th ed.). Boston: Pearson Education.`,
+        `Tomlinson, C.A. (2017). <em>How to Differentiate Instruction in Academically Diverse Classrooms</em> (3rd ed.). Alexandria: ASCD.`,
+        `Wiggins, G., & McTighe, J. (2019). <em>Understanding by Design</em> (Expanded 3rd ed.). Alexandria: ASCD.`
+      ];
+      
+      return pustaka;
+    }
+
+    function createPageBorder() {
+      return `
+        <svg class="corner-ornament top-left" viewBox="0 0 40 40">
+          <path d="M5,5 Q5,15 15,15 L15,20 Q10,20 5,25" fill="none" stroke="#228B22" stroke-width="2"/>
+          <circle cx="8" cy="8" r="2" fill="#32CD32"/>
+          <circle cx="18" cy="18" r="2" fill="#32CD32"/>
+        </svg>
+        <svg class="corner-ornament top-right" viewBox="0 0 40 40">
+          <path d="M5,5 Q5,15 15,15 L15,20 Q10,20 5,25" fill="none" stroke="#228B22" stroke-width="2"/>
+          <circle cx="8" cy="8" r="2" fill="#32CD32"/>
+          <circle cx="18" cy="18" r="2" fill="#32CD32"/>
+        </svg>
+        <svg class="corner-ornament bottom-left" viewBox="0 0 40 40">
+          <path d="M5,5 Q5,15 15,15 L15,20 Q10,20 5,25" fill="none" stroke="#228B22" stroke-width="2"/>
+          <circle cx="8" cy="8" r="2" fill="#32CD32"/>
+          <circle cx="18" cy="18" r="2" fill="#32CD32"/>
+        </svg>
+        <svg class="corner-ornament bottom-right" viewBox="0 0 40 40">
+          <path d="M5,5 Q5,15 15,15 L15,20 Q10,20 5,25" fill="none" stroke="#228B22" stroke-width="2"/>
+          <circle cx="8" cy="8" r="2" fill="#32CD32"/>
+          <circle cx="18" cy="18" r="2" fill="#32CD32"/>
+        </svg>
+      `;
+    }
+
+    async function downloadPDF() {
+      const element = document.getElementById('documentContent');
+      const opt = {
+        margin: 0,
+        filename: 'Modul_Ajar_Profesional.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      loadingOverlay.classList.remove('hidden');
+      loadingOverlay.querySelector('p').textContent = 'Generating PDF...';
+      
+      try {
+        await html2pdf().set(opt).from(element).save();
+      } catch (error) {
+        console.error('PDF generation error:', error);
+      } finally {
+        loadingOverlay.classList.add('hidden');
+      }
+    }
+
+    async function downloadWord() {
+      const element = document.getElementById('documentContent');
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      loadingOverlay.classList.remove('hidden');
+      loadingOverlay.querySelector('p').textContent = 'Generating Word document...';
+      
+      try {
+        const htmlContent = element.innerHTML;
+        const blob = new Blob(['\ufeff', htmlContent], {
+          type: 'application/msword'
+        });
+        
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Modul_Ajar_Profesional.doc';
+        link.click();
+        URL.revokeObjectURL(url);
+      } catch (error) {
+        console.error('Word generation error:', error);
+      } finally {
+        loadingOverlay.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('moduleForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      loadingOverlay.classList.remove('hidden');
+      
+      const formElement = e.target;
+      
+      try {
+        // Ambil data SEGERA sebelum ada proses lain
+        const formData = new FormData(formElement);
+        const data = {};
+        
+        for (let [key, value] of formData.entries()) {
+          if (key !== 'metode' && key !== 'tipeLkpd') {
+            data[key] = value;
+          }
+        }
+        
+        const metodeSelect = formElement.querySelector('select[name="metode"]');
+        const selectedMetode = Array.from(metodeSelect.selectedOptions).map(option => option.value);
+        data.metode = selectedMetode;
+        
+        const tipeLkpdSelect = formElement.querySelector('select[name="tipeLkpd"]');
+        const selectedTipeLkpd = Array.from(tipeLkpdSelect.selectedOptions).map(option => option.value);
+        data.tipeLkpd = selectedTipeLkpd;
+        
+        console.log('Data yang diambil:', data);
+        
+        // Delay untuk simulasi loading
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        
+        data.satuan = "SD Negeri 008 Purnama";
+        data.jumlahPertemuan = parseInt(data.jumlahPertemuan) || 1;
+        
+        const waktuPembagian = parseWaktu(data.waktu, data.jumlahPertemuan);
+        const learningSteps = generateLearningSteps(data.model, data.topik, data.materi, data.jumlahPertemuan, waktuPembagian);
+        const pertanyaanPemantik = generatePertanyaanPemantik(data.topik, data.materi);
+        const daftarPustaka = generateDaftarPustaka(data.materi, data.mapel);
+        const jabatanGuru = getJabatanGuru(data.mapel);
+        const dimensiProfilKelulusan = generateDimensiProfilKelulusan(data.mapel, data.materi, data.topik);
+        
+        const allSoalLKPD = {};
+        data.tipeLkpd.forEach(tipe => {
+          allSoalLKPD[tipe] = generateSoalLKPD(tipe, data.topik, data.materi);
+        });
+        
+        const documentContent = document.getElementById('documentContent');
+        
+        // Generate PENGALAMAN BELAJAR dengan pertemuan
+        let learningStepsHTML = '';
+        
+        if (data.jumlahPertemuan > 1) {
+          // Multiple pertemuan - setiap pertemuan dalam tabel terpisah
+          learningSteps.pertemuan.forEach((pertemuan, pIdx) => {
+            let kegiatanAwalContent = '';
+            kegiatanAwalContent += `<p class="mb-2">a. Guru mengucapkan salam dan memimpin doa (Adab berdoa)</p>`;
+            kegiatanAwalContent += `<p class="mb-2">b. Guru melakukan presensi dan memeriksa kesiapan murid</p>`;
+            
+            if (data.laguNasional && data.laguNasional.trim() && pIdx === 0) {
+              const linkLagu = getLinkLagu(data.laguNasional);
+              kegiatanAwalContent += `<p class="mb-2">c. Guru memfasilitasi murid menyanyikan lagu "${data.laguNasional}" bersama-sama (Adab nasionalisme)</p>`;
+              kegiatanAwalContent += `<p class="mb-3 ml-4 text-sm"><a href="${linkLagu}" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">🎵 Link Lagu: ${linkLagu}</a></p>`;
+            }
+            
+            const nextLetter = (data.laguNasional && data.laguNasional.trim() && pIdx === 0) ? 'd' : 'c';
+            kegiatanAwalContent += `<p class="mb-2">${nextLetter}. Apersepsi: Guru mengaitkan materi dengan pengalaman murid ${pIdx > 0 ? 'dan pembelajaran sebelumnya' : ''} (DPL: Connecting)</p>`;
+            
+            const nextLetter2 = String.fromCharCode(nextLetter.charCodeAt(0) + 1);
+            kegiatanAwalContent += `<p class="mb-2">${nextLetter2}. Motivasi: Guru menyampaikan manfaat mempelajari ${data.topik} dalam kehidupan sehari-hari dengan memberikan contoh konkret (PSE: Relevance)</p>`;
+            
+            if (pIdx === 0) {
+              const nextLetter3 = String.fromCharCode(nextLetter2.charCodeAt(0) + 1);
+              kegiatanAwalContent += `<p class="mb-2">${nextLetter3}. Guru menggali pemahaman awal murid dengan memberikan pertanyaan pemantik (DPL: Mindful):</p>`;
+              kegiatanAwalContent += `<ol class="list-decimal ml-8 mb-2 space-y-1">`;
+              pertanyaanPemantik.forEach(p => {
+                kegiatanAwalContent += `<li>${p}</li>`;
+              });
+              kegiatanAwalContent += `</ol>`;
+              
+              const nextLetter4 = String.fromCharCode(nextLetter3.charCodeAt(0) + 1);
+              kegiatanAwalContent += `<p class="mb-2">${nextLetter4}. Guru menyampaikan tujuan pembelajaran dan garis besar kegiatan yang akan dilakukan (PSE: Learning Goals)</p>`;
+            } else {
+              const nextLetter3 = String.fromCharCode(nextLetter2.charCodeAt(0) + 1);
+              kegiatanAwalContent += `<p class="mb-2">${nextLetter3}. Guru menyampaikan tujuan pembelajaran pertemuan ${pIdx + 1} (PSE: Learning Goals)</p>`;
+            }
+            
+            // Kegiatan Inti
+            let kegiatanIntiContent = '';
+            pertemuan.langkah.forEach((langkah, idx) => {
+              kegiatanIntiContent += `<p class="font-bold mb-2 mt-3">TAHAP ${idx + 1}: ${langkah.judul}</p>`;
+              langkah.rincian.forEach((rincian, ridx) => {
+                kegiatanIntiContent += `<p class="mb-2">${String.fromCharCode(97 + ridx)}. ${rincian} (DPL: Thinking)</p>`;
+              });
+            });
+            
+            // Kegiatan Penutup
+            let kegiatanPenutupContent = '';
+            kegiatanPenutupContent += `<p class="mb-2">a. Murid merefleksikan proses pembelajaran dengan menjawab pertanyaan reflektif:</p>`;
+            kegiatanPenutupContent += `<p class="ml-6 mb-1 italic">"Apa yang paling menarik dari pembelajaran hari ini?"</p>`;
+            kegiatanPenutupContent += `<p class="ml-6 mb-2 italic">"Bagaimana kalian bisa menerapkan pembelajaran ini dalam kehidupan sehari-hari?"</p>`;
+            kegiatanPenutupContent += `<p class="mb-2">b. Guru memfasilitasi murid untuk bersama-sama menyimpulkan konsep kunci dari ${data.topik} (DPL: Consolidating)</p>`;
+            
+            if (pIdx === data.jumlahPertemuan - 1) {
+              kegiatanPenutupContent += `<p class="mb-2">c. Guru memberikan penugasan diferensiasi untuk memperdalam pemahaman (PSE: Practice)</p>`;
+              kegiatanPenutupContent += `<p class="mb-2">d. Keterlibatan orang tua: Murid diminta berdiskusi dengan orang tua tentang penerapan ${data.materi} di rumah (PSE: Family Partnership)</p>`;
+              kegiatanPenutupContent += `<p class="mb-2">e. Guru menyampaikan kalimat inspiratif: "Ilmu hari ini mungkin terasa kecil, tapi dampaknya akan sangat besar untuk masa depan kalian!" (PSE: Encouragement)</p>`;
+              kegiatanPenutupContent += `<p class="mb-2">f. Guru menutup pembelajaran dengan doa dan salam (Adab berdoa)</p>`;
+            } else {
+              kegiatanPenutupContent += `<p class="mb-2">c. Guru memberikan preview materi pertemuan selanjutnya (PSE: Connection)</p>`;
+              kegiatanPenutupContent += `<p class="mb-2">d. Guru menutup pembelajaran dengan doa dan salam (Adab berdoa)</p>`;
+            }
+            
+            learningStepsHTML += `
+              <div class="page-border">
+                ${createPageBorder()}
+                <div class="page-content text-amber-900">
+                  <table class="w-full border-2 border-black bg-white" style="border-collapse: collapse;">
+                    <thead>
+                      <tr>
+                        <th colspan="2" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">PENGALAMAN BELAJAR - PERTEMUAN ${pIdx + 1}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="border-2 border-black p-3 font-semibold align-top text-amber-900" style="width: 25%;">Awal<br>(${waktuPembagian.awal} menit)</td>
+                        <td class="border-2 border-black p-3 text-amber-900 align-top">
+                          ${kegiatanAwalContent}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="border-2 border-black p-3 font-semibold align-top text-amber-900">Inti<br>(${waktuPembagian.inti} menit)</td>
+                        <td class="border-2 border-black p-3 text-amber-900 align-top">
+                          ${kegiatanIntiContent}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="border-2 border-black p-3 font-semibold align-top text-amber-900">Penutup<br>(${waktuPembagian.penutup} menit)</td>
+                        <td class="border-2 border-black p-3 text-amber-900 align-top">
+                          ${kegiatanPenutupContent}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `;
+          });
+          
+          // Asesmen di halaman terpisah setelah semua pertemuan
+          learningStepsHTML += `
+            <div class="page-border">
+              ${createPageBorder()}
+              <div class="page-content text-amber-900">
+                <table class="w-full border-2 border-black bg-white" style="border-collapse: collapse;">
+                  <thead>
+                    <tr>
+                      <th colspan="2" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">ASESMEN PEMBELAJARAN</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="border-2 border-black p-3 font-semibold align-top text-amber-900" style="width: 35%;">Asesmen pada awal</td>
+                      <td class="border-2 border-black p-3 text-amber-900 align-top">
+                        <p class="mb-2">Guru melakukan asesmen diagnostik melalui observasi dan pertanyaan lisan untuk mengidentifikasi pengetahuan awal murid tentang ${data.topik}.</p>
+                        <p class="mb-1"><strong>Instrumen:</strong></p>
+                        <ul class="list-disc ml-6 space-y-1">
+                          <li>Lembar observasi kesiapan belajar</li>
+                          <li>Pertanyaan pemantik untuk menggali pemahaman awal</li>
+                          <li>Catatan anekdot tentang respons murid</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="border-2 border-black p-3 font-semibold align-top text-amber-900">Asesmen pada proses</td>
+                      <td class="border-2 border-black p-3 text-amber-900 align-top">
+                        <p class="mb-2">Guru melakukan asesmen formatif selama proses pembelajaran untuk memantau kemajuan dan memberikan feedback segera.</p>
+                        <p class="mb-1"><strong>Instrumen:</strong></p>
+                        <ul class="list-disc ml-6 space-y-1 mb-3">
+                          <li><strong>Observasi:</strong> Mengamati partisipasi aktif, kolaborasi dalam kelompok, dan keterampilan berpikir kritis murid saat mengerjakan tugas terkait ${data.materi}</li>
+                          <li><strong>Ceklis:</strong> Menggunakan daftar indikator ketercapaian tujuan pembelajaran untuk memantau progress setiap murid</li>
+                          <li><strong>Catatan anekdot:</strong> Mencatat perilaku spesifik, pertanyaan kritis yang diajukan, dan momen-momen pembelajaran bermakna</li>
+                        </ul>
+                        <p class="text-sm italic">Guru memberikan feedback konstruktif secara real-time untuk mendukung pembelajaran</p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="border-2 border-black p-3 font-semibold align-top text-amber-900">Asesmen pada akhir</td>
+                      <td class="border-2 border-black p-3 text-amber-900 align-top">
+                        <p class="mb-2">Guru melakukan asesmen sumatif untuk mengukur pencapaian tujuan pembelajaran secara komprehensif.</p>
+                        <p class="mb-1"><strong>Instrumen:</strong></p>
+                        <ul class="list-disc ml-6 space-y-1 mb-3">
+                          <li><strong>Tes praktik:</strong> Murid mendemonstrasikan penerapan konsep ${data.topik} dalam situasi praktis atau simulasi</li>
+                          <li><strong>Tes tulis:</strong> Mengukur pemahaman konseptual melalui soal essay, pilihan ganda, dan soal analisis kasus</li>
+                          <li><strong>Refleksi murid:</strong> Murid menulis refleksi tentang proses pembelajaran, tantangan yang dihadapi, dan strategi yang berhasil</li>
+                        </ul>
+                        <p class="text-sm italic">Hasil asesmen digunakan untuk perencanaan pembelajaran selanjutnya dan laporan perkembangan murid</p>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        } else {
+          // Single pertemuan - format lama
+          let kegiatanAwalContent = '';
+          kegiatanAwalContent += `<p class="mb-2">a. Guru mengucapkan salam dan memimpin doa (Adab berdoa)</p>`;
+          kegiatanAwalContent += `<p class="mb-2">b. Guru melakukan presensi dan memeriksa kesiapan murid</p>`;
+          
+          if (data.laguNasional && data.laguNasional.trim()) {
+            const linkLagu = getLinkLagu(data.laguNasional);
+            kegiatanAwalContent += `<p class="mb-2">c. Guru memfasilitasi murid menyanyikan lagu "${data.laguNasional}" bersama-sama (Adab nasionalisme)</p>`;
+            kegiatanAwalContent += `<p class="mb-3 ml-4 text-sm"><a href="${linkLagu}" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">🎵 Link Lagu: ${linkLagu}</a></p>`;
+          }
+          
+          kegiatanAwalContent += `<p class="mb-2">${data.laguNasional ? 'd' : 'c'}. Apersepsi: Guru mengaitkan materi dengan pengalaman murid (DPL: Connecting)</p>`;
+          kegiatanAwalContent += `<p class="mb-2">${data.laguNasional ? 'e' : 'd'}. Motivasi: Guru menyampaikan manfaat mempelajari ${data.topik} dalam kehidupan sehari-hari dengan memberikan contoh konkret (PSE: Relevance)</p>`;
+          kegiatanAwalContent += `<p class="mb-2">${data.laguNasional ? 'f' : 'e'}. Guru menggali pemahaman awal murid dengan memberikan pertanyaan pemantik (DPL: Mindful):</p>`;
+          kegiatanAwalContent += `<ol class="list-decimal ml-8 mb-2 space-y-1">`;
+          pertanyaanPemantik.forEach(p => {
+            kegiatanAwalContent += `<li>${p}</li>`;
+          });
+          kegiatanAwalContent += `</ol>`;
+          kegiatanAwalContent += `<p class="mb-2">${data.laguNasional ? 'g' : 'f'}. Guru menyampaikan tujuan pembelajaran dan garis besar kegiatan yang akan dilakukan (PSE: Learning Goals)</p>`;
+          
+          // Kegiatan Inti - Generate tahapan
+          let kegiatanIntiContent = '';
+          learningSteps.pertemuan[0].langkah.forEach((langkah, idx) => {
+            kegiatanIntiContent += `<p class="font-bold mb-2 mt-3">TAHAP ${idx + 1}: ${langkah.judul}</p>`;
+            langkah.rincian.forEach((rincian, ridx) => {
+              kegiatanIntiContent += `<p class="mb-2">${String.fromCharCode(97 + ridx)}. ${rincian} (DPL: Thinking)</p>`;
+            });
+          });
+          
+          // Kegiatan Penutup
+          let kegiatanPenutupContent = '';
+          kegiatanPenutupContent += `<p class="mb-2">a. Murid merefleksikan proses pembelajaran dengan menjawab pertanyaan reflektif:</p>`;
+          kegiatanPenutupContent += `<p class="ml-6 mb-1 italic">"Apa yang paling menarik dari pembelajaran hari ini?"</p>`;
+          kegiatanPenutupContent += `<p class="ml-6 mb-2 italic">"Bagaimana kalian bisa menerapkan pembelajaran ini dalam kehidupan sehari-hari?"</p>`;
+          kegiatanPenutupContent += `<p class="mb-2">b. Guru memfasilitasi murid untuk bersama-sama menyimpulkan konsep kunci dari ${data.topik} (DPL: Consolidating)</p>`;
+          kegiatanPenutupContent += `<p class="mb-2">c. Guru memberikan penugasan diferensiasi untuk memperdalam pemahaman (PSE: Practice)</p>`;
+          kegiatanPenutupContent += `<p class="mb-2">d. Keterlibatan orang tua: Murid diminta berdiskusi dengan orang tua tentang penerapan ${data.materi} di rumah (PSE: Family Partnership)</p>`;
+          kegiatanPenutupContent += `<p class="mb-2">e. Guru menyampaikan kalimat inspiratif: "Ilmu hari ini mungkin terasa kecil, tapi dampaknya akan sangat besar untuk masa depan kalian!" (PSE: Encouragement)</p>`;
+          kegiatanPenutupContent += `<p class="mb-2">f. Guru menutup pembelajaran dengan doa dan salam (Adab berdoa)</p>`;
+          
+          learningStepsHTML = `
+            <div class="page-border">
+              ${createPageBorder()}
+              <div class="page-content text-amber-900">
+                <table class="w-full border-2 border-black bg-white" style="border-collapse: collapse;">
+                  <thead>
+                    <tr>
+                      <th colspan="2" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">PENGALAMAN BELAJAR</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="border-2 border-black p-3 font-semibold align-top text-amber-900" style="width: 25%;">Awal<br>(${waktuPembagian.awal} menit)</td>
+                      <td class="border-2 border-black p-3 text-amber-900 align-top">
+                        ${kegiatanAwalContent}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="border-2 border-black p-3 font-semibold align-top text-amber-900">Inti<br>(${waktuPembagian.inti} menit)</td>
+                      <td class="border-2 border-black p-3 text-amber-900 align-top">
+                        ${kegiatanIntiContent}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="border-2 border-black p-3 font-semibold align-top text-amber-900">Penutup<br>(${waktuPembagian.penutup} menit)</td>
+                      <td class="border-2 border-black p-3 text-amber-900 align-top">
+                        ${kegiatanPenutupContent}
+                      </td>
+                    </tr>
+                    <tr>
+                      <th colspan="2" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">ASESMEN PEMBELAJARAN</th>
+                    </tr>
+                    <tr>
+                      <td class="border-2 border-black p-3 font-semibold align-top text-amber-900">Asesmen pada awal</td>
+                      <td class="border-2 border-black p-3 text-amber-900 align-top">
+                        <p class="mb-2">Guru melakukan asesmen diagnostik melalui observasi dan pertanyaan lisan untuk mengidentifikasi pengetahuan awal murid tentang ${data.topik}.</p>
+                        <p class="mb-1"><strong>Instrumen:</strong></p>
+                        <ul class="list-disc ml-6 space-y-1">
+                          <li>Lembar observasi kesiapan belajar</li>
+                          <li>Pertanyaan pemantik untuk menggali pemahaman awal</li>
+                          <li>Catatan anekdot tentang respons murid</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="border-2 border-black p-3 font-semibold align-top text-amber-900">Asesmen pada proses</td>
+                      <td class="border-2 border-black p-3 text-amber-900 align-top">
+                        <p class="mb-2">Guru melakukan asesmen formatif selama proses pembelajaran untuk memantau kemajuan dan memberikan feedback segera.</p>
+                        <p class="mb-1"><strong>Instrumen:</strong></p>
+                        <ul class="list-disc ml-6 space-y-1 mb-3">
+                          <li><strong>Observasi:</strong> Mengamati partisipasi aktif, kolaborasi dalam kelompok, dan keterampilan berpikir kritis murid saat mengerjakan tugas terkait ${data.materi}</li>
+                          <li><strong>Ceklis:</strong> Menggunakan daftar indikator ketercapaian tujuan pembelajaran untuk memantau progress setiap murid</li>
+                          <li><strong>Catatan anekdot:</strong> Mencatat perilaku spesifik, pertanyaan kritis yang diajukan, dan momen-momen pembelajaran bermakna</li>
+                        </ul>
+                        <p class="text-sm italic">Guru memberikan feedback konstruktif secara real-time untuk mendukung pembelajaran</p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="border-2 border-black p-3 font-semibold align-top text-amber-900">Asesmen pada akhir</td>
+                      <td class="border-2 border-black p-3 text-amber-900 align-top">
+                        <p class="mb-2">Guru melakukan asesmen sumatif untuk mengukur pencapaian tujuan pembelajaran secara komprehensif.</p>
+                        <p class="mb-1"><strong>Instrumen:</strong></p>
+                        <ul class="list-disc ml-6 space-y-1 mb-3">
+                          <li><strong>Tes praktik:</strong> Murid mendemonstrasikan penerapan konsep ${data.topik} dalam situasi praktis atau simulasi</li>
+                          <li><strong>Tes tulis:</strong> Mengukur pemahaman konseptual melalui soal essay, pilihan ganda, dan soal analisis kasus</li>
+                          <li><strong>Refleksi murid:</strong> Murid menulis refleksi tentang proses pembelajaran, tantangan yang dihadapi, dan strategi yang berhasil</li>
+                        </ul>
+                        <p class="text-sm italic">Hasil asesmen digunakan untuk perencanaan pembelajaran selanjutnya dan laporan perkembangan murid</p>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+        
+        const tujuanList = data.tujuan.split('\n').filter(t => t.trim());
+        const tujuanHTML = tujuanList.map(t => `<li>${t.trim()}</li>`).join('');
+        
+        const metodeHTML = data.metode.map(m => `<li>${m.trim()}</li>`).join('');
+
+        // Generate LKPD sesuai tipe yang dipilih
+        let soalLKPDHTML = '';
+        
+        data.tipeLkpd.forEach(tipeLkpd => {
+          const soalLKPD = allSoalLKPD[tipeLkpd];
+          
+          if (tipeLkpd === 'Essay') {
+            soalLKPDHTML += `
+              <div class="page-border">
+                ${createPageBorder()}
+                <div class="page-content text-amber-900">
+                  <table class="w-full border-2 border-black mb-6 bg-white" style="border-collapse: collapse;">
+                    <thead>
+                      <tr>
+                        <th colspan="2" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">LEMBAR KERJA PESERTA DIDIK (LKPD)</th>
+                      </tr>
+                      <tr>
+                        <th colspan="2" class="border-2 border-black p-3 bg-amber-50 text-center text-lg font-semibold text-amber-900">SOAL ESSAY</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${soalLKPD.map(soal => `
+                        <tr>
+                          <td class="border-2 border-black p-3 text-center font-semibold bg-amber-50" style="width: 5%;">${soal.nomor}</td>
+                          <td class="border-2 border-black p-3">
+                            <p class="font-semibold mb-3">${soal.soal}</p>
+                            <p class="text-sm italic text-gray-600">${soal.jawaban}</p>
+                            <div class="border-2 border-gray-300 h-24 mt-2 bg-gray-50"></div>
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `;
+          } else if (tipeLkpd === 'Pilihan Ganda') {
+            soalLKPDHTML += `
+              <div class="page-border">
+                ${createPageBorder()}
+                <div class="page-content text-amber-900">
+                  <table class="w-full border-2 border-black mb-6 bg-white" style="border-collapse: collapse;">
+                    <thead>
+                      <tr>
+                        <th colspan="2" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">LEMBAR KERJA PESERTA DIDIK (LKPD)</th>
+                      </tr>
+                      <tr>
+                        <th colspan="2" class="border-2 border-black p-3 bg-amber-50 text-center text-lg font-semibold text-amber-900">SOAL PILIHAN GANDA</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${soalLKPD.map(soal => `
+                        <tr>
+                          <td class="border-2 border-black p-3" colspan="2">
+                            <p class="font-semibold mb-2">${soal.nomor}. ${soal.soal}</p>
+                            ${soal.pilihan.map((p, idx) => `<p class="ml-4 mb-1">${String.fromCharCode(65 + idx)}. ${p}</p>`).join('')}
+                            <p class="mt-2 text-sm text-gray-600 italic">Jawaban: ${soal.jawaban}</p>
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `;
+          } else if (tipeLkpd === 'Menjodohkan') {
+            soalLKPDHTML += `
+              <div class="page-border">
+                ${createPageBorder()}
+                <div class="page-content text-amber-900">
+                  <table class="w-full border-2 border-black mb-6 bg-white" style="border-collapse: collapse;">
+                    <thead>
+                      <tr>
+                        <th colspan="3" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">LEMBAR KERJA PESERTA DIDIK (LKPD)</th>
+                      </tr>
+                      <tr>
+                        <th colspan="3" class="border-2 border-black p-3 bg-amber-50 text-center text-lg font-semibold text-amber-900">SOAL MENJODOHKAN</th>
+                      </tr>
+                      <tr>
+                        <th colspan="3" class="border-2 border-black p-3 text-center">${soalLKPD[0].instruksi}</th>
+                      </tr>
+                      <tr>
+                        <th class="border-2 border-black p-3 bg-amber-100 text-center font-bold">Kolom A</th>
+                        <th class="border-2 border-black p-3 bg-amber-100 text-center font-bold" style="width: 10%;">Jawaban</th>
+                        <th class="border-2 border-black p-3 bg-amber-100 text-center font-bold">Kolom B</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${soalLKPD[0].kolomA.map((itemA, idx) => `
+                        <tr>
+                          <td class="border-2 border-black p-2">${idx + 1}. ${itemA}</td>
+                          <td class="border-2 border-black p-2 text-center">_____</td>
+                          <td class="border-2 border-black p-2">${String.fromCharCode(65 + idx)}. ${soalLKPD[0].kolomB[idx]}</td>
+                        </tr>
+                      `).join('')}
+                      <tr>
+                        <td colspan="3" class="border-2 border-black p-3 text-sm italic text-gray-600">
+                          Kunci Jawaban: ${Object.entries(soalLKPD[0].jawaban).map(([k, v]) => `${k}-${v}`).join(', ')}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `;
+          } else if (tipeLkpd === 'Isian Singkat') {
+            soalLKPDHTML += `
+              <div class="page-border">
+                ${createPageBorder()}
+                <div class="page-content text-amber-900">
+                  <table class="w-full border-2 border-black mb-6 bg-white" style="border-collapse: collapse;">
+                    <thead>
+                      <tr>
+                        <th colspan="2" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">LEMBAR KERJA PESERTA DIDIK (LKPD)</th>
+                      </tr>
+                      <tr>
+                        <th colspan="2" class="border-2 border-black p-3 bg-amber-50 text-center text-lg font-semibold text-amber-900">SOAL ISIAN SINGKAT</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${soalLKPD.map(soal => `
+                        <tr>
+                          <td class="border-2 border-black p-3 text-center font-semibold bg-amber-50" style="width: 5%;">${soal.nomor}</td>
+                          <td class="border-2 border-black p-3">
+                            <p class="mb-2">${soal.soal}</p>
+                            <p class="text-sm italic text-gray-600">Jawaban: ${soal.jawaban}</p>
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `;
+          } else if (tipeLkpd === 'Benar Salah') {
+            soalLKPDHTML += `
+              <div class="page-border">
+                ${createPageBorder()}
+                <div class="page-content text-amber-900">
+                  <table class="w-full border-2 border-black mb-6 bg-white" style="border-collapse: collapse;">
+                    <thead>
+                      <tr>
+                        <th colspan="2" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">LEMBAR KERJA PESERTA DIDIK (LKPD)</th>
+                      </tr>
+                      <tr>
+                        <th colspan="2" class="border-2 border-black p-3 bg-amber-50 text-center text-lg font-semibold text-amber-900">SOAL BENAR/SALAH</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${soalLKPD.map(soal => `
+                        <tr>
+                          <td class="border-2 border-black p-3 text-center font-semibold bg-amber-50" style="width: 5%;">${soal.nomor}</td>
+                          <td class="border-2 border-black p-3">
+                            <p class="mb-2">${soal.pernyataan}</p>
+                            <p class="text-sm font-semibold">Jawaban: ⬜ Benar &nbsp; ⬜ Salah</p>
+                            <p class="text-sm italic text-gray-600 mt-2">Kunci: ${soal.jawaban}</p>
+                            <p class="text-sm italic text-gray-600">Alasan: ${soal.alasan}</p>
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `;
+          } else if (tipeLkpd === 'Menghubungkan Gambar') {
+            soalLKPDHTML += `
+              <div class="page-border">
+                ${createPageBorder()}
+                <div class="page-content text-amber-900">
+                  <table class="w-full border-2 border-black mb-6 bg-white" style="border-collapse: collapse;">
+                    <thead>
+                      <tr>
+                        <th colspan="2" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">LEMBAR KERJA PESERTA DIDIK (LKPD)</th>
+                      </tr>
+                      <tr>
+                        <th colspan="2" class="border-2 border-black p-3 bg-amber-50 text-center text-lg font-semibold text-amber-900">MENGHUBUNGKAN GAMBAR DENGAN KONSEP</th>
+                      </tr>
+                      <tr>
+                        <th colspan="2" class="border-2 border-black p-3 text-center">${soalLKPD[0].instruksi}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${soalLKPD[0].items.map((item, idx) => `
+                        <tr>
+                          <td class="border-2 border-black p-3 text-center font-semibold bg-amber-50" style="width: 5%;">${idx + 1}</td>
+                          <td class="border-2 border-black p-3">
+                            <p class="font-bold mb-2">${item.gambar}</p>
+                            <p class="mb-2">${item.deskripsi}</p>
+                            <p class="text-sm italic text-gray-600">Penjelasan: ${item.penjelasan}</p>
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `;
+          }
+        });
+        
+        const daftarPustakaHTML = daftarPustaka.map((pustaka, idx) => `
+          <p class="text-justify">${idx + 1}. ${pustaka}</p>
+        `).join('');
+
+        documentContent.innerHTML = `
+          <!-- Page 1: Cover & Data Umum -->
+          <div class="page-border">
+            ${createPageBorder()}
+            <div class="page-content">
+              <h1 class="text-4xl font-bold text-center mb-12 text-amber-900" style="font-family: 'Crimson Text', serif;">${defaultConfig.app_title}</h1>
+              
+              <table class="w-full border-2 border-black mb-6 bg-white" style="border-collapse: collapse;">
+                <thead>
+                  <tr>
+                    <th colspan="2" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">DATA UMUM</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900" style="width: 35%;">Satuan Pendidikan</td>
+                    <td class="border-2 border-black p-3 text-amber-900">${data.satuan}</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Nama Guru</td>
+                    <td class="border-2 border-black p-3 text-amber-900">${data.guru}</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Mata Pelajaran</td>
+                    <td class="border-2 border-black p-3 text-amber-900">${data.mapel}</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Kelas/Fase</td>
+                    <td class="border-2 border-black p-3 text-amber-900">${data.kelas}</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Tahun Pelajaran</td>
+                    <td class="border-2 border-black p-3 text-amber-900">${data.tahun}</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Materi</td>
+                    <td class="border-2 border-black p-3 text-amber-900">${data.materi}</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Alokasi Waktu</td>
+                    <td class="border-2 border-black p-3 text-amber-900">${data.waktu} (${waktuPembagian.jp} JP x ${waktuPembagian.menitPerJP} menit)</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <table class="w-full border-2 border-black mb-6 bg-white" style="border-collapse: collapse;">
+                <thead>
+                  <tr>
+                    <th colspan="2" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">IDENTIFIKASI</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900" style="width: 35%;">Murid</td>
+                    <td class="border-2 border-black p-3 text-amber-900">
+                      <div class="space-y-3">
+                        <div>
+                          <p class="font-bold mb-1">a. Pengetahuan awal</p>
+                          <p>Murid telah memiliki pemahaman dasar tentang konsep-konsep yang berkaitan dengan ${data.topik} dari pembelajaran sebelumnya dan pengalaman keseharian mereka.</p>
+                        </div>
+                        <div>
+                          <p class="font-bold mb-1">b. Minat</p>
+                          <p>Murid menunjukkan ketertarikan terhadap ${data.materi} terutama ketika dikaitkan dengan situasi nyata dan penerapan praktis dalam kehidupan sehari-hari.</p>
+                        </div>
+                        <div>
+                          <p class="font-bold mb-1">c. Latar belakang</p>
+                          <p>Murid berasal dari beragam latar belakang sosial, ekonomi, dan budaya yang mempengaruhi cara mereka memahami dan merespon pembelajaran tentang ${data.topik}.</p>
+                        </div>
+                        <div>
+                          <p class="font-bold mb-1">d. Kebutuhan belajar</p>
+                          <p>Murid memerlukan pembelajaran yang diferensiasi, interaktif, dan kontekstual agar dapat memahami ${data.materi} secara mendalam dan bermakna sesuai dengan gaya belajar masing-masing.</p>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Materi Pembelajaran</td>
+                    <td class="border-2 border-black p-3 text-amber-900">${data.materi}</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Dimensi Profil Kelulusan</td>
+                    <td class="border-2 border-black p-3 text-amber-900">
+                      <div class="space-y-2">
+                        ${dimensiProfilKelulusan.map(d => `<p>□ ${d.nama} - ${d.penjelasan}</p>`).join('')}
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Page 2: Desain Pembelajaran -->
+          <div class="page-border">
+            ${createPageBorder()}
+            <div class="page-content text-amber-900">
+              <table class="w-full border-2 border-black bg-white" style="border-collapse: collapse;">
+                <thead>
+                  <tr>
+                    <th colspan="2" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">DESAIN PEMBELAJARAN</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900" style="width: 35%;">Capaian Pembelajaran</td>
+                    <td class="border-2 border-black p-3 text-amber-900">${data.capaian}</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Lintas Disiplin Ilmu</td>
+                    <td class="border-2 border-black p-3 text-amber-900">
+                      <p class="mb-2"><strong>• Seni Budaya:</strong> Mengintegrasikan ekspresi kreatif dan apresiasi estetika dalam memahami ${data.topik}, mendorong murid untuk mengeksplorasi konsep ${data.materi} melalui berbagai bentuk seni seperti visual, musik, atau pertunjukan</p>
+                      <p><strong>• Bahasa Indonesia:</strong> Mengembangkan kemampuan literasi melalui kegiatan membaca, menulis, dan berdiskusi tentang ${data.topik}, serta memperkuat keterampilan komunikasi lisan dan tulisan dalam menyampaikan pemahaman tentang ${data.materi}</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Tujuan Pembelajaran</td>
+                    <td class="border-2 border-black p-3 text-amber-900">
+                      <ol class="list-decimal ml-5 space-y-1">
+                        ${tujuanHTML}
+                      </ol>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Topik Pembelajaran</td>
+                    <td class="border-2 border-black p-3 text-amber-900">${data.topik}</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Praktik Pedagogis</td>
+                    <td class="border-2 border-black p-3 text-amber-900">
+                      <p class="font-bold mb-1">PENDEKATAN PEMBELAJARAN</p>
+                      <p class="mb-3">${data.pendekatan}</p>
+                      <p class="font-bold mb-1">MODEL PEMBELAJARAN</p>
+                      <p class="mb-3">${data.model}</p>
+                      <p class="font-bold mb-1">METODE PEMBELAJARAN</p>
+                      <ul class="list-disc ml-5 space-y-1">
+                        ${metodeHTML}
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Kemitraan Pembelajaran</td>
+                    <td class="border-2 border-black p-3 text-amber-900">
+                      <p class="mb-2"><strong>• Peran Guru:</strong> Fasilitator pembelajaran yang membimbing, memotivasi, dan menyediakan scaffolding untuk mendukung eksplorasi mendalam murid terhadap ${data.topik}, serta menciptakan lingkungan belajar yang aman, inklusif, dan menantang</p>
+                      <p><strong>• Peran Murid:</strong> Pembelajar aktif yang bertanggung jawab atas proses belajarnya sendiri, berkolaborasi dengan teman sejawat, mengajukan pertanyaan kritis, dan mengkonstruksi pemahaman mendalam tentang ${data.materi} melalui eksplorasi dan refleksi</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Lingkungan Pembelajaran</td>
+                    <td class="border-2 border-black p-3 text-amber-900">
+                      <p class="mb-2"><strong>• Ruang Fisik:</strong> Kelas ditata fleksibel dengan area diskusi kelompok, pojok baca, dan display hasil karya murid yang mendukung pembelajaran kolaboratif dan interaktif tentang ${data.topik}</p>
+                      <p class="mb-2"><strong>• Ruang Virtual:</strong> Platform pembelajaran digital seperti Google Classroom atau Microsoft Teams dimanfaatkan untuk berbagi materi, diskusi online, dan kolaborasi asinkron terkait ${data.materi}</p>
+                      <p><strong>• Budaya Belajar:</strong> Menciptakan atmosfer yang menghargai keberagaman ide, mendorong pengambilan risiko intelektual, dan membangun growth mindset di mana kesalahan dipandang sebagai peluang untuk belajar dan berkembang</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 font-semibold text-amber-900">Pemanfaatan Digital</td>
+                    <td class="border-2 border-black p-3 text-amber-900">
+                      <ul class="list-disc ml-5 space-y-1">
+                        <li>Platform Learning Management System (Google Classroom, Microsoft Teams, Moodle)</li>
+                        <li>Aplikasi kolaborasi dan presentasi (Canva, PowerPoint, Google Slides)</li>
+                        <li>Video pembelajaran dari YouTube Educational channels dan platform edukatif</li>
+                        <li>Aplikasi kuis interaktif (Kahoot, Quizizz, Mentimeter) untuk asesmen formatif</li>
+                        <li>Tools kolaborasi digital (Padlet, Jamboard, Miro) untuk brainstorming dan mind mapping</li>
+                        <li>Sumber belajar digital: e-book, jurnal online, dan database edukatif</li>
+                      </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          ${learningStepsHTML}
+          
+          <!-- Pengesahan -->
+          <div class="page-border">
+            ${createPageBorder()}
+            <div class="page-content text-amber-900">
+              <table class="w-full border-2 border-black bg-white" style="border-collapse: collapse;">
+                <thead>
+                  <tr>
+                    <th colspan="2" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">PENGESAHAN</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border-2 border-black p-6 text-center" style="width: 50%;">
+                      <p class="mb-12">Mengetahui,</p>
+                      <p class="font-semibold">Kepala Sekolah</p>
+                      <p class="mt-16 font-bold">${data.kepala}</p>
+                      <p>NIP. ${data.nipKepala}</p>
+                    </td>
+                    <td class="border-2 border-black p-6 text-center">
+                      <p class="mb-4">${data.tempatPengesahan}, ${data.tanggalPengesahan}</p>
+                      <p class="mb-12">${jabatanGuru}</p>
+                      <p class="mt-16 font-bold">${data.guru}</p>
+                      <p>NIP. ${data.nipGuru}</p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- LAMPIRAN 1: BAHAN AJAR -->
+          <div class="page-border">
+            ${createPageBorder()}
+            <div class="page-content text-amber-900">
+              <h2 class="text-2xl font-bold text-center mb-6 text-amber-900">LAMPIRAN 1: BAHAN AJAR</h2>
+              
+              <table class="w-full border-2 border-black mb-6 bg-white" style="border-collapse: collapse;">
+                <thead>
+                  <tr>
+                    <th class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">BAHAN AJAR ${data.topik.toUpperCase()}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border-2 border-black p-4 text-amber-900">
+                      <p class="font-bold mb-3">A. Pendahuluan</p>
+                      <p class="mb-4 text-justify">${data.topik} merupakan salah satu materi penting dalam ${data.mapel} yang perlu dipahami secara mendalam oleh peserta didik. Pemahaman yang baik tentang ${data.materi} akan membantu murid dalam mengembangkan kompetensi yang diperlukan untuk kehidupan sehari-hari.</p>
+                      
+                      <p class="font-bold mb-3">B. Tujuan Pembelajaran</p>
+                      <ol class="list-decimal ml-6 mb-4 space-y-1">
+                        ${tujuanHTML}
+                      </ol>
+                      
+                      <p class="font-bold mb-3">C. Materi Inti</p>
+                      <p class="mb-2 font-semibold">1. Konsep Dasar ${data.topik}</p>
+                      <p class="mb-4 text-justify ml-4">${data.topik} adalah konsep fundamental dalam ${data.materi} yang memiliki aplikasi luas dalam kehidupan sehari-hari. Pemahaman konsep ini memerlukan pendekatan yang sistematis dan kontekstual agar murid dapat mengaitkan teori dengan praktik.</p>
+                      
+                      <p class="mb-2 font-semibold">2. Penerapan ${data.topik}</p>
+                      <p class="mb-4 text-justify ml-4">Dalam kehidupan sehari-hari, ${data.topik} dapat ditemukan dalam berbagai situasi. Murid perlu memahami bagaimana konsep ini diterapkan secara praktis untuk menyelesaikan permasalahan nyata yang dihadapi dalam kehidupan mereka.</p>
+                      
+                      <p class="mb-2 font-semibold">3. Manfaat Mempelajari ${data.topik}</p>
+                      <ul class="list-disc ml-8 mb-4 space-y-1">
+                        <li>Mengembangkan kemampuan berpikir kritis dan analitis</li>
+                        <li>Meningkatkan pemahaman tentang ${data.materi}</li>
+                        <li>Mempersiapkan murid untuk pembelajaran lebih lanjut</li>
+                        <li>Mengaplikasikan konsep dalam kehidupan sehari-hari</li>
+                      </ul>
+                      
+                      <p class="font-bold mb-3">D. Contoh dan Ilustrasi</p>
+                      <p class="mb-4 text-justify">Untuk mempermudah pemahaman tentang ${data.topik}, guru dapat menggunakan contoh-contoh konkret dari lingkungan sekitar murid. Hal ini akan membantu murid membangun koneksi antara teori yang dipelajari dengan pengalaman mereka sehari-hari.</p>
+                      
+                      <p class="font-bold mb-3">E. Rangkuman</p>
+                      <p class="text-justify">${data.topik} merupakan materi penting yang harus dikuasai murid. Pemahaman yang baik tentang ${data.materi} akan membantu murid dalam mengembangkan berbagai kompetensi yang diperlukan untuk menghadapi tantangan di masa depan.</p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- LAMPIRAN 2: MEDIA PEMBELAJARAN -->
+          <div class="page-border">
+            ${createPageBorder()}
+            <div class="page-content text-amber-900">
+              <h2 class="text-2xl font-bold text-center mb-6 text-amber-900">LAMPIRAN 2: MEDIA PEMBELAJARAN</h2>
+              
+              <table class="w-full border-2 border-black mb-6 bg-white" style="border-collapse: collapse;">
+                <thead>
+                  <tr>
+                    <th colspan="3" class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">MEDIA PEMBELAJARAN</th>
+                  </tr>
+                  <tr>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold" style="width: 5%;">No</th>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold" style="width: 30%;">Jenis Media</th>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold">Deskripsi dan Fungsi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">1</td>
+                    <td class="border-2 border-black p-3 font-semibold">PowerPoint/Slide Presentasi</td>
+                    <td class="border-2 border-black p-3">Presentasi digital yang berisi materi ${data.topik} lengkap dengan gambar, diagram, dan ilustrasi untuk mempermudah pemahaman konsep ${data.materi}</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">2</td>
+                    <td class="border-2 border-black p-3 font-semibold">Video Pembelajaran</td>
+                    <td class="border-2 border-black p-3">Video edukatif dari YouTube atau platform lain yang menjelaskan ${data.topik} secara visual dan interaktif, membantu murid memahami konsep dengan lebih baik</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">3</td>
+                    <td class="border-2 border-black p-3 font-semibold">Gambar dan Poster</td>
+                    <td class="border-2 border-black p-3">Media visual berupa gambar, poster, atau infografis yang menampilkan konsep kunci dari ${data.materi} secara menarik dan mudah dipahami</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">4</td>
+                    <td class="border-2 border-black p-3 font-semibold">Alat Peraga/Manipulatif</td>
+                    <td class="border-2 border-black p-3">Benda konkret atau model yang dapat dimanipulasi murid untuk memahami ${data.topik} secara hands-on dan mengalami pembelajaran secara langsung</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">5</td>
+                    <td class="border-2 border-black p-3 font-semibold">Platform Digital</td>
+                    <td class="border-2 border-black p-3">Google Classroom, Kahoot, Quizizz, atau platform pembelajaran interaktif lainnya untuk mendukung pembelajaran ${data.materi} secara digital dan kolaboratif</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">6</td>
+                    <td class="border-2 border-black p-3 font-semibold">Lembar Kerja Digital</td>
+                    <td class="border-2 border-black p-3">Worksheet interaktif berbasis digital yang memungkinkan murid berlatih dan mengaplikasikan pemahaman tentang ${data.topik} secara mandiri atau kolaboratif</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- LAMPIRAN 3: LKPD -->
+          ${soalLKPDHTML}
+
+          <!-- LAMPIRAN 4: RUBRIK PENILAIAN -->
+          <div class="page-border">
+            ${createPageBorder()}
+            <div class="page-content text-amber-900">
+              <h2 class="text-2xl font-bold text-center mb-6 text-amber-900">LAMPIRAN 4: RUBRIK PENILAIAN</h2>
+              
+              <!-- 1. PENILAIAN SIKAP -->
+              <table class="w-full border-2 border-black mb-6 bg-white" style="border-collapse: collapse;">
+                <thead>
+                  <tr>
+                    <th colspan="5" class="border-2 border-black p-4 bg-amber-100 text-center text-lg font-bold text-amber-900">1. PENILAIAN SIKAP (PROFIL PELAJAR PANCASILA)</th>
+                  </tr>
+                  <tr>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold" style="width: 5%;">No</th>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold" style="width: 25%;">Dimensi Profil Pelajar</th>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold">Sangat Baik (4)</th>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold">Baik (3)</th>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold">Cukup (2)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${dimensiProfilKelulusan.map((dimensi, idx) => `
+                    <tr>
+                      <td class="border-2 border-black p-3 text-center font-semibold">${idx + 1}</td>
+                      <td class="border-2 border-black p-3 font-semibold">${dimensi.nama}</td>
+                      <td class="border-2 border-black p-3">Secara konsisten menunjukkan ${dimensi.nama.toLowerCase()} dalam seluruh aktivitas pembelajaran ${data.topik}</td>
+                      <td class="border-2 border-black p-3">Sering menunjukkan ${dimensi.nama.toLowerCase()} dalam pembelajaran ${data.topik}</td>
+                      <td class="border-2 border-black p-3">Kadang-kadang menunjukkan ${dimensi.nama.toLowerCase()} dalam pembelajaran ${data.topik}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+
+              <!-- 2. PENILAIAN PENGETAHUAN -->
+              <table class="w-full border-2 border-black mb-6 bg-white" style="border-collapse: collapse;">
+                <thead>
+                  <tr>
+                    <th colspan="5" class="border-2 border-black p-4 bg-amber-100 text-center text-lg font-bold text-amber-900">2. PENILAIAN PENGETAHUAN</th>
+                  </tr>
+                  <tr>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold" style="width: 5%;">No</th>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold" style="width: 25%;">Aspek yang Dinilai</th>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold">Sangat Baik (4)</th>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold">Baik (3)</th>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold">Cukup (2)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">1</td>
+                    <td class="border-2 border-black p-3 font-semibold">Pemahaman Konsep</td>
+                    <td class="border-2 border-black p-3">Mampu menjelaskan konsep ${data.topik} dengan sangat lengkap, akurat, dan menggunakan contoh yang tepat</td>
+                    <td class="border-2 border-black p-3">Mampu menjelaskan konsep ${data.topik} dengan cukup lengkap dan akurat</td>
+                    <td class="border-2 border-black p-3">Mampu menjelaskan konsep ${data.topik} dengan kurang lengkap</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">2</td>
+                    <td class="border-2 border-black p-3 font-semibold">Penguasaan Materi</td>
+                    <td class="border-2 border-black p-3">Menguasai semua materi ${data.materi} dan mampu mengaitkan dengan konteks berbeda</td>
+                    <td class="border-2 border-black p-3">Menguasai sebagian besar materi ${data.materi}</td>
+                    <td class="border-2 border-black p-3">Menguasai sebagian kecil materi ${data.materi}</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">3</td>
+                    <td class="border-2 border-black p-3 font-semibold">Kemampuan Analisis</td>
+                    <td class="border-2 border-black p-3">Mampu menganalisis permasalahan terkait ${data.topik} secara mendalam dan komprehensif</td>
+                    <td class="border-2 border-black p-3">Mampu menganalisis permasalahan terkait ${data.topik} dengan cukup baik</td>
+                    <td class="border-2 border-black p-3">Mampu menganalisis permasalahan terkait ${data.topik} secara sederhana</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">4</td>
+                    <td class="border-2 border-black p-3 font-semibold">Penerapan Konsep</td>
+                    <td class="border-2 border-black p-3">Mampu menerapkan konsep ${data.topik} dalam berbagai situasi dengan sangat tepat</td>
+                    <td class="border-2 border-black p-3">Mampu menerapkan konsep ${data.topik} dalam situasi yang familiar</td>
+                    <td class="border-2 border-black p-3">Mampu menerapkan konsep ${data.topik} dengan bimbingan</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- 3. PENILAIAN KETERAMPILAN -->
+              <table class="w-full border-2 border-black bg-white" style="border-collapse: collapse;">
+                <thead>
+                  <tr>
+                    <th colspan="5" class="border-2 border-black p-4 bg-amber-100 text-center text-lg font-bold text-amber-900">3. PENILAIAN KETERAMPILAN</th>
+                  </tr>
+                  <tr>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold" style="width: 5%;">No</th>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold" style="width: 25%;">Aspek yang Dinilai</th>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold">Sangat Baik (4)</th>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold">Baik (3)</th>
+                    <th class="border-2 border-black p-3 bg-amber-50 text-center font-semibold">Cukup (2)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">1</td>
+                    <td class="border-2 border-black p-3 font-semibold">Keterampilan Presentasi</td>
+                    <td class="border-2 border-black p-3">Mempresentasikan hasil kerja tentang ${data.topik} dengan sangat jelas, sistematis, dan percaya diri</td>
+                    <td class="border-2 border-black p-3">Mempresentasikan hasil kerja tentang ${data.topik} dengan cukup jelas</td>
+                    <td class="border-2 border-black p-3">Mempresentasikan hasil kerja tentang ${data.topik} dengan kurang jelas</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">2</td>
+                    <td class="border-2 border-black p-3 font-semibold">Keterampilan Kolaborasi</td>
+                    <td class="border-2 border-black p-3">Bekerja sama dalam kelompok dengan sangat efektif, berkontribusi aktif, dan menghargai pendapat teman</td>
+                    <td class="border-2 border-black p-3">Bekerja sama dalam kelompok dengan cukup baik dan berkontribusi</td>
+                    <td class="border-2 border-black p-3">Bekerja sama dalam kelompok tetapi kurang aktif berkontribusi</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">3</td>
+                    <td class="border-2 border-black p-3 font-semibold">Keterampilan Komunikasi</td>
+                    <td class="border-2 border-black p-3">Mengkomunikasikan ide dan pemahaman tentang ${data.materi} secara lisan dan tulisan dengan sangat efektif</td>
+                    <td class="border-2 border-black p-3">Mengkomunikasikan ide dan pemahaman tentang ${data.materi} dengan cukup efektif</td>
+                    <td class="border-2 border-black p-3">Mengkomunikasikan ide dan pemahaman tentang ${data.materi} dengan kurang efektif</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">4</td>
+                    <td class="border-2 border-black p-3 font-semibold">Keterampilan Praktik</td>
+                    <td class="border-2 border-black p-3">Mendemonstrasikan keterampilan praktik terkait ${data.topik} dengan sangat terampil dan mandiri</td>
+                    <td class="border-2 border-black p-3">Mendemonstrasikan keterampilan praktik terkait ${data.topik} dengan cukup terampil</td>
+                    <td class="border-2 border-black p-3">Mendemonstrasikan keterampilan praktik terkait ${data.topik} dengan masih memerlukan bimbingan</td>
+                  </tr>
+                  <tr>
+                    <td class="border-2 border-black p-3 text-center font-semibold">5</td>
+                    <td class="border-2 border-black p-3 font-semibold">Keterampilan Berpikir Kritis</td>
+                    <td class="border-2 border-black p-3">Mengajukan pertanyaan kritis, menganalisis informasi, dan membuat keputusan yang tepat terkait ${data.topik}</td>
+                    <td class="border-2 border-black p-3">Mengajukan pertanyaan dan menganalisis informasi terkait ${data.topik} dengan cukup baik</td>
+                    <td class="border-2 border-black p-3">Mengajukan pertanyaan sederhana terkait ${data.topik}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- LAMPIRAN 5: DAFTAR PUSTAKA -->
+          <div class="page-border">
+            ${createPageBorder()}
+            <div class="page-content text-amber-900">
+              <h2 class="text-2xl font-bold text-center mb-6 text-amber-900">LAMPIRAN 5: DAFTAR PUSTAKA</h2>
+              
+              <table class="w-full border-2 border-black bg-white" style="border-collapse: collapse;">
+                <thead>
+                  <tr>
+                    <th class="border-2 border-black p-4 bg-amber-100 text-center text-xl font-bold text-amber-900">DAFTAR PUSTAKA</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border-2 border-black p-4 text-amber-900">
+                      <div class="space-y-3">
+                        ${daftarPustakaHTML}
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        
+        document.getElementById('formSection').style.display = 'none';
+        document.getElementById('documentOutput').classList.remove('hidden');
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (error) {
+        console.error('Generation error:', error);
+        loadingOverlay.querySelector('p').textContent = 'Error! ' + error.message;
+        setTimeout(() => {
+          loadingOverlay.classList.add('hidden');
+        }, 2000);
+      } finally {
+        loadingOverlay.classList.add('hidden');
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bb109e7e13c81a8',t:'MTc2NzkzMTM0Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
